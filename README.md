@@ -22,7 +22,7 @@ Knippi ist eine schnelle, schlanke Screenshot-App für die Menüleiste des Mac. 
 - **Verlauf mit Suche:** Die letzten 25, 50 oder 100 Aufnahmen aus dem Sicherungsordner als Raster, durchsuchbar nach dem Text im Bild, per option + shift + H oder Stream-Deck-Taste geöffnet. Klick kopiert (Shift- oder command-Klick wählt mehrere), Doppelklick öffnet, Leertaste zeigt die Schnellansicht, Ziehen schickt eine Kopie in eine andere App, Entf legt in den Papierkorb (command + Z holt es zurück). Ab Werk aus. Den gelesenen Text speichert Knippi als Suchindex auf deinem Mac; du kannst ihn jederzeit löschen.
 - **Teilen:** Teilen-Menü von macOS, optional Cloud-Freigabe in den eigenen Speicher. Hochgeladenes lässt sich in Knippi wieder löschen.
 
-Die Hilfe in der App (Menü → „Knippi-Hilfe“) erklärt alles Schritt für Schritt.
+Die Hilfe in der App (Menü → „Knippi-Hilfe“) erklärt alles Schritt für Schritt. Was sich von Version zu Version geändert hat, steht im [CHANGELOG](CHANGELOG.md).
 
 ## Voraussetzungen
 
@@ -33,7 +33,7 @@ Die Hilfe in der App (Menü → „Knippi-Hilfe“) erklärt alles Schritt für 
 
 1. [Neueste Version](https://github.com/miwixyz/Knippi/releases/latest) laden (`Knippi-x.y.z.zip`), per Doppelklick entpacken und `Knippi.app` in den Ordner Programme ziehen.
 2. Knippi starten. Das Symbol erscheint in der Menüleiste.
-3. Beim ersten Bildschirmfoto fragt macOS nach der Freigabe. Unter Systemeinstellungen → Datenschutz & Sicherheit → **Bildschirm- und Systemaudioaufnahme** Knippi einschalten.
+3. Beim ersten Start begrüßt Knippi mit einem kurzen Fenster: Kürzel für ein Bildschirmfoto, das Symbol in der Menüleiste, wo Bildschirmfotos landen (ab Werk sichert Knippi jedes Bildschirmfoto als Datei) und ob die Freigabe schon erteilt ist. Beim ersten Bildschirmfoto fragt macOS nach der Freigabe. Unter Systemeinstellungen → Datenschutz & Sicherheit → **Bildschirm- und Systemaudioaufnahme** Knippi einschalten.
 4. Auf Wunsch: Einstellungen → Allgemein → „Bei Anmeldung starten“.
 
 Knippi ist von Apple notarisiert und startet ohne Warnung.
