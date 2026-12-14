@@ -755,6 +755,32 @@ final class MenuBarPopoverController {
         Thread.sleep(forTimeInterval: 1.0 / 60.0)
     }
 
+    /// A capture shortcut that freezes the screen while the popover is open: the popover stays
+    /// until the pixels are sampled, so it is in the screenshot, then goes (Michael 14.12.:
+    /// „Ich möchte zukünftig auch Pop-Ups screenshotten können“). Closes after 3 s at the
+    /// latest, in case the capture never samples (no permission, selection already running).
+    func closeAfterCapture() {
+        guard panel?.isVisible == true else { return }
+        sampleObserver.map(NotificationCenter.default.removeObserver)
+        sampleObserver = NotificationCenter.default.addObserver(
+            forName: .knippiCaptureDidSampleScreen, object: nil, queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.finishCloseAfterCapture() }
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak self] in
+            guard self?.sampleObserver != nil else { return }
+            self?.finishCloseAfterCapture()
+        }
+    }
+
+    private var sampleObserver: NSObjectProtocol?
+
+    private func finishCloseAfterCapture() {
+        sampleObserver.map(NotificationCenter.default.removeObserver)
+        sampleObserver = nil
+        close(animated: false)
+    }
+
     /// Resize after the content changed (for example a recording started while open).
     func relayout() {
         guard let panel, panel.isVisible, let hosting, let button = anchorButton else { return }

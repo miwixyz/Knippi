@@ -166,19 +166,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func registerGlobalShortcuts() {
-        onCaptureKeyDown(for: .captureArea) { [weak self] in
+        onFreezingCaptureKeyDown(for: .captureArea) { [weak self] in
             self?.captureCoordinator?.captureArea()
         }
-        onCaptureKeyDown(for: .captureAllInOne) { [weak self] in
+        onFreezingCaptureKeyDown(for: .captureAllInOne) { [weak self] in
             self?.captureCoordinator?.captureAllInOne()
         }
-        onCaptureKeyDown(for: .captureFullscreen) { [weak self] in
+        onFreezingCaptureKeyDown(for: .captureFullscreen) { [weak self] in
             // Not while a selection is on screen: the capture would contain the dimmed
             // overlay (audit C3, 21.11.).
             guard let coordinator = self?.captureCoordinator, !coordinator.isCaptureSelectionActive else { return }
             coordinator.captureFullscreen()
         }
-        onCaptureKeyDown(for: .captureWindow) { [weak self] in
+        onFreezingCaptureKeyDown(for: .captureWindow) { [weak self] in
             // Not while a selection is on screen: the capture would contain the dimmed
             // overlay (audit C3, 21.11.).
             guard let coordinator = self?.captureCoordinator, !coordinator.isCaptureSelectionActive else { return }
@@ -204,22 +204,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 self?.captureCoordinator?.captureScrolling()
             }
         }
-        onCaptureKeyDown(for: .selfTimerCapture) { [weak self] in
+        onFreezingCaptureKeyDown(for: .selfTimerCapture) { [weak self] in
             self?.captureCoordinator?.captureAreaWithSelfTimer()
         }
-        onCaptureKeyDown(for: .captureAreaToClipboard) { [weak self] in
+        onFreezingCaptureKeyDown(for: .captureAreaToClipboard) { [weak self] in
             self?.captureCoordinator?.captureAreaToClipboard()
         }
-        onCaptureKeyDown(for: .captureAreaAndShare) { [weak self] in
+        onFreezingCaptureKeyDown(for: .captureAreaAndShare) { [weak self] in
             self?.captureCoordinator?.captureAreaAndShare()
         }
-        onCaptureKeyDown(for: .captureAreaAndAnnotate) { [weak self] in
+        onFreezingCaptureKeyDown(for: .captureAreaAndAnnotate) { [weak self] in
             self?.captureCoordinator?.captureAreaAndAnnotate()
         }
-        onCaptureKeyDown(for: .captureAreaAndPin) { [weak self] in
+        onFreezingCaptureKeyDown(for: .captureAreaAndPin) { [weak self] in
             self?.captureCoordinator?.captureAreaAndPin()
         }
-        onCaptureKeyDown(for: .pickColor) { [weak self] in
+        onFreezingCaptureKeyDown(for: .pickColor) { [weak self] in
             self?.captureCoordinator?.pickColor()
         }
         KeyboardShortcuts.onKeyDown(for: .pinFromClipboard) { [weak self] in
@@ -239,11 +239,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    /// Capture shortcuts first close the glass popover without its fade, so it never lands
-    /// in the screenshot (audit 26.11.: the panel was in the image when it was open).
+    /// Recording, scrolling, text and "last area" first close the glass popover without its
+    /// fade: they sample the screen live, later. Freezing screenshots use
+    /// `onFreezingCaptureKeyDown` instead, so an open popover can be photographed.
     private func onCaptureKeyDown(for name: KeyboardShortcuts.Name, action: @escaping () -> Void) {
         KeyboardShortcuts.onKeyDown(for: name) { [weak self] in
             self?.menuBarController?.popover.closeBeforeCapture()
+            action()
+        }
+    }
+
+    /// Screenshots that freeze the screen first: an open Knippi popover stays until the pixels
+    /// are sampled, so it can be photographed (Michael 14.12.), then closes.
+    private func onFreezingCaptureKeyDown(for name: KeyboardShortcuts.Name, action: @escaping () -> Void) {
+        KeyboardShortcuts.onKeyDown(for: name) { [weak self] in
+            self?.menuBarController?.popover.closeAfterCapture()
             action()
         }
     }

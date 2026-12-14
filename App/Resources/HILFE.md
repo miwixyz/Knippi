@@ -1,6 +1,6 @@
 # Knippi
 
-Knippi wohnt in der Menüleiste. Ein Klick auf das Symbol öffnet das Knippi-Fenster mit den Aufnahmearten als runden Knöpfen und deinen letzten Bildschirmfotos (wenn der Verlauf an ist). Ein Rechtsklick (oder option-Klick) öffnet das vollständige Menü mit allen Funktionen; dorthin führt auch „…“ unten im Fenster. Die Tastenkürzel funktionieren überall.
+Knippi wohnt in der Menüleiste. Ein Klick auf das Symbol öffnet das Knippi-Fenster mit den Aufnahmearten als runden Knöpfen und deinen letzten Bildschirmfotos (wenn der Verlauf an ist). Ein Rechtsklick (oder option-Klick) öffnet das vollständige Menü mit allen Funktionen; dorthin führt auch „…“ unten im Fenster. Die Tastenkürzel funktionieren überall. Offene Popups, auch das Knippi-Fenster selbst, kommen mit aufs Bild, wenn du ein Bildschirmfoto per Tastenkürzel startest: Knippi friert den Bildschirm ein, bevor es das Popup schließt.
 
 Beim Auslösen spielt Knippi einen kurzen, leisen Ton („Tock“). Abschalten unter Einstellungen → Allgemein → „Auslöserton“.
 

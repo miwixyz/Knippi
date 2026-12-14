@@ -2,6 +2,16 @@
 
 Alle nennenswerten Änderungen an Knippi.
 
+## [0.9.1] — 2026-12-14
+
+### Geändert
+
+- **Popups lassen sich fotografieren, auch Knippis eigenes.** Ist das Knippi-Fenster aus der Menüleiste offen,
+  während du ein Bildschirmfoto per Tastenkürzel startest (Bereich, Fenster, Vollbild, Selbstauslöser, Farbe),
+  bleibt es jetzt auf dem Bild und schließt sich erst danach. Bisher schloss Knippi es vorher. Popups anderer
+  Apps (etwa ein Kalender aus der Menüleiste) kamen schon vorher mit aufs Bild. Video, Scroll-Aufnahme, Text
+  erkennen und „Letzten Bereich wiederholen“ schließen das Knippi-Fenster weiter zuerst.
+
 ## [0.9.0] — 2026-12-14
 
 ### Neu

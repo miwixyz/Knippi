@@ -554,7 +554,9 @@ final class CaptureCoordinator {
         // dropdowns/popovers/menus are baked into the capture. CGDisplayCreateImage
         // does not include the cursor, so we draw it back onto the frozen frame
         // when the user has opted into cursor-inclusive screenshots.
-        if let image = withQuickAccessHidden({ Self.syncCaptureDisplay(displayID) }) {
+        let sampled = withQuickAccessHidden({ Self.syncCaptureDisplay(displayID) })
+        NotificationCenter.default.post(name: .knippiCaptureDidSampleScreen, object: nil)
+        if let image = sampled {
             let fullScreenRect = CGRect(origin: .zero, size: targetScreen?.frame.size ?? .zero)
             let outputImage = targetScreen.flatMap {
                 cursorCompositedIfNeeded(on: image, selectionRect: fullScreenRect, screen: $0)
@@ -1162,7 +1164,8 @@ final class CaptureCoordinator {
     }
 
     private func captureFrozenScreens() -> [(NSScreen, CGImage)] {
-        withQuickAccessHidden {
+        defer { NotificationCenter.default.post(name: .knippiCaptureDidSampleScreen, object: nil) }
+        return withQuickAccessHidden {
             NSScreen.screens.compactMap { screen in
                 guard let image = Self.syncCaptureDisplay(screen.displayID) else { return nil }
                 return (screen, image)
