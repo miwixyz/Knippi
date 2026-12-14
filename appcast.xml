@@ -6,6 +6,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Knippi</title>
         <item>
+            <title>0.9.2</title>
+            <pubDate>Mon, 14 Dec 2026 16:45:27 +0100</pubDate>
+            <link>https://github.com/miwixyz/Knippi</link>
+            <sparkle:version>585</sparkle:version>
+            <sparkle:shortVersionString>0.9.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<meta charset="utf-8"><h3>Behoben</h3><ul><li><b>Das Knippi-Fenster aus der Menüleiste lässt sich jetzt wirklich fotografieren.</b> In 0.9.1 blieb es zwar offen, war aber seit dem Glas-Umbau für jede Bildschirmaufnahme gesperrt und fehlte deshalb im Bild, auch bei anderen Programmen. Gesperrt ist es nur noch, wenn du es während einer laufenden Videoaufnahme öffnest, damit es nicht im Video landet.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Knippi/releases/download/v0.9.2/Knippi-0.9.2.zip" length="6193201" type="application/octet-stream" sparkle:edSignature="g28oexMQQhLwArAS+h4V4Sp5yL76Vf/UcXvE7rzApJEioBl+P+uKjEQrRUH2By9vRcEIsNLNslLp32qr4ndlBg=="/>
+        </item>
+        <item>
             <title>0.9.1</title>
             <pubDate>Mon, 14 Dec 2026 16:28:36 +0100</pubDate>
             <link>https://github.com/miwixyz/Knippi</link>
@@ -27,20 +38,9 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
             <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Pausen schneiden.</b> Im Video-Editor unter „Timeline-Effekte“ schneidet ein Knopf stille Stellen ab 1,2 Sekunden heraus. Vor und nach dem Sprechen bleibt etwas Luft, damit nichts abgehackt klingt. Stellen, an denen du klickst oder tippst, bleiben stehen, auch wenn dabei niemand spricht. Leise Musik zählt nicht als Pause. Jeder Schnitt lässt sich in der Zeitleiste verschieben oder löschen, „Widerrufen“ nimmt alle Pausenschnitte zurück. Alles läuft auf deinem Mac.</li></ul><h3>Geändert</h3><ul><li>Der Hinweis bei „Zooms vorschlagen“ heißt jetzt „Analysiert Klicks und ruhende Maus.“, damit er nicht mit den Pausen im Ton verwechselt wird.</li></ul>]]></description>
             <enclosure url="https://github.com/miwixyz/Knippi/releases/download/v0.9.0/Knippi-0.9.0.zip" length="6192313" type="application/octet-stream" sparkle:edSignature="xnXCoYojd+UCXOggT7LkxVTkKYALxZSJ/cqcQlTeTLH6tXPGaPbsZe1shBW2ThhBsWCqlwErDGkYpiowU4EABQ=="/>
         </item>
-        <item>
-            <title>0.8.1</title>
-            <pubDate>Mon, 14 Dec 2026 15:35:17 +0100</pubDate>
-            <link>https://github.com/miwixyz/Knippi</link>
-            <sparkle:version>578</sparkle:version>
-            <sparkle:shortVersionString>0.8.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Neue Aufnahmen öffnen fertig gestaltet.</b> Ist „Video-Editor nach der Aufzeichnung öffnen“ an, zeigt der Video-Editor eine neue Aufnahme gleich mit dem Hintergrund „Graphit“, Abstand, runden Ecken und Schatten. Knippi zoomt dabei schon auf die Stellen, an denen du geklickt hast. Beides lässt sich im Editor ändern oder entfernen. Abschalten unter Einstellungen → Aufzeichnung → „Neue Aufnahmen gestalten“.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Knippi/releases/download/v0.8.1/Knippi-0.8.1.zip" length="6172163" type="application/octet-stream" sparkle:edSignature="CEgJr4tcUhQpmhBfmYcW5gOYCqs+RS1ORyzoheYmnwht5ZZRPCRoMHBNmv7hW6otHLtdZHrUK3jk/WNDw2WzBA=="/>
-        </item>
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: pE9STeVOPVM1UVUcZW0M/mJpm4pERnm8Ylb/w63Eb4j87xDR1L3PLd/0RNLL1or+M3iwxm2668t1m9fiU1agBQ==
-length: 4588
+edSignature: /K+fk6p2WlFreX+nFABVfH0fHHStAJ5a2QQD7Pq8r6xnS/NOyJBU5t0EqBKlvisWj0lPWp50NkmZm+XJWV3tDQ==
+length: 4521
 -->
