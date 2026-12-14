@@ -1,4 +1,5 @@
 import AppKit
+import EditorKit
 import SharedKit
 import SwiftUI
 
@@ -110,6 +111,8 @@ struct BeautifySettings {
     var shadowEnabled = true
     var shadowRadius: CGFloat = 20
     var aspect: BeautifyAspect = .free
+    /// Window or browser bar above the screenshot (Knippi 0.10.0).
+    var chrome = WindowChrome()
 
     var clampedPadding: CGFloat { max(0, padding) }
     var clampedCornerRadius: CGFloat { max(0, cornerRadius) }
@@ -121,11 +124,22 @@ struct BeautifySettings {
     /// ganze Fenster mit Hintergrund soll abgerundete Ecken haben").
     var outerCornerRadius: CGFloat { clampedCornerRadius + clampedPadding }
 
+    /// Height of the window/browser bar for an image `imageWidth` pixels wide; 0 without one.
+    func chromeBarHeight(forImageWidth imageWidth: CGFloat) -> CGFloat {
+        chrome.barHeight(forContentWidth: imageWidth)
+    }
+
+    /// The screenshot plus its window bar: what sits on the background.
+    func contentSize(for imageSize: CGSize) -> CGSize {
+        CGSize(width: imageSize.width, height: imageSize.height + chromeBarHeight(forImageWidth: imageSize.width))
+    }
+
     /// Whole-pixel canvas size for an image of `imageSize`: uniform
     /// `outerInset` on every side, then widened or heightened to `aspect`.
     func canvasSize(for imageSize: CGSize) -> CGSize {
-        var width = (imageSize.width + outerInset * 2).rounded()
-        var height = (imageSize.height + outerInset * 2).rounded()
+        let content = contentSize(for: imageSize)
+        var width = (content.width + outerInset * 2).rounded()
+        var height = (content.height + outerInset * 2).rounded()
         if let ratio = aspect.ratio, width > 0, height > 0 {
             if width / height < ratio {
                 width = (height * ratio).rounded()
@@ -136,10 +150,12 @@ struct BeautifySettings {
         return CGSize(width: width, height: height)
     }
 
-    /// Space left and right / above and below the image inside the canvas.
+    /// Space left and right / above and below the content (screenshot plus
+    /// window bar) inside the canvas.
     func canvasInsets(for imageSize: CGSize) -> (horizontal: CGFloat, vertical: CGFloat) {
         let canvas = canvasSize(for: imageSize)
-        return ((canvas.width - imageSize.width) / 2, (canvas.height - imageSize.height) / 2)
+        let content = contentSize(for: imageSize)
+        return ((canvas.width - content.width) / 2, (canvas.height - content.height) / 2)
     }
 }
 
@@ -152,6 +168,7 @@ extension BeautifySettings {
         var shadowEnabled: Bool
         var shadowRadius: CGFloat
         var aspect: BeautifyAspect
+        var chrome: WindowChrome
 
         init(_ settings: BeautifySettings) {
             let color = NSColor(settings.backgroundColor).usingColorSpace(.sRGB) ?? .white
@@ -162,6 +179,7 @@ extension BeautifySettings {
             shadowEnabled = settings.shadowEnabled
             shadowRadius = settings.shadowRadius
             aspect = settings.aspect
+            chrome = settings.chrome
         }
 
         /// Every field is optional so styles saved by older versions (no
@@ -177,6 +195,7 @@ extension BeautifySettings {
             shadowRadius = (try? c.decodeIfPresent(CGFloat.self, forKey: .shadowRadius)) ?? fallback.shadowRadius
             let rawAspect = (try? c.decodeIfPresent(String.self, forKey: .aspect)) ?? nil
             aspect = rawAspect.flatMap(BeautifyAspect.init(rawValue:)) ?? fallback.aspect
+            chrome = (try? c.decodeIfPresent(WindowChrome.self, forKey: .chrome)) ?? fallback.chrome
         }
     }
 
@@ -195,6 +214,7 @@ extension BeautifySettings {
         result.shadowEnabled = style.shadowEnabled
         result.shadowRadius = style.shadowRadius
         result.aspect = style.aspect
+        result.chrome = style.chrome
         return result
     }
 

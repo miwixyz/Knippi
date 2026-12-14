@@ -2,6 +2,15 @@
 
 Alle nennenswerten Änderungen an Knippi.
 
+## [0.10.0] — 2026-12-14
+
+### Neu
+
+- **Fenster- und Browserrahmen.** Unter „Hintergrund“ setzt „Rahmen“ eine Fensterleiste mit Titel oder eine
+  Browserleiste mit Adresse über Bildschirmfotos und Videos, hell oder dunkel. Die Leiste zeichnet Knippi selbst,
+  ohne fremde Grafiken; sie wächst mit dem Bild mit. Im Video bleibt der Zoom innerhalb des Bildes unter der Leiste.
+  Knippi merkt sich die Wahl, neue Videoaufnahmen bekommen den zuletzt gewählten Rahmen.
+
 ## [0.9.4] — 2026-12-14
 
 ### Geändert

@@ -3,6 +3,7 @@ import AppKit
 import SwiftUI
 import AnnotationKit
 import CaptureKit
+import EditorKit
 import OCRKit
 import SharedKit
 
@@ -535,6 +536,35 @@ struct AnnotationEditorView: View {
                 radius: 18, y: 8)
     }
 
+    private var chromeBarPreviewHeight: CGFloat {
+        guard beautifySettings.isEnabled else { return 0 }
+        return beautifySettings.chromeBarHeight(forImageWidth: effectiveImageWidth) * zoomScale
+    }
+
+    private var chromeBarPreview: CGImage? {
+        guard beautifySettings.isEnabled, beautifySettings.chrome.isVisible else { return nil }
+        let height = beautifySettings.chromeBarHeight(forImageWidth: effectiveImageWidth)
+        return WindowChromeRenderer.barImage(beautifySettings.chrome,
+                                             width: Int(effectiveImageWidth.rounded()), height: Int(height))
+    }
+
+    private struct ChromeBarAbove: ViewModifier {
+        let bar: CGImage?
+        let height: CGFloat
+        func body(content: Content) -> some View {
+            if let bar, height > 0 {
+                VStack(spacing: 0) {
+                    Image(decorative: bar, scale: 1)
+                        .resizable()
+                        .frame(height: height)
+                    content
+                }
+            } else {
+                content
+            }
+        }
+    }
+
     private struct OuterCornerClip: ViewModifier {
         let radius: CGFloat
         func body(content: Content) -> some View {
@@ -590,6 +620,8 @@ struct AnnotationEditorView: View {
             alignment: .topLeading
         )
         .clipped()
+        // Window/browser bar above the screenshot, the same image the export draws.
+        .modifier(ChromeBarAbove(bar: chromeBarPreview, height: chromeBarPreviewHeight))
         .clipShape(RoundedRectangle(cornerRadius: canvasCornerRadius, style: .continuous))
         .shadow(color: canvasShadowColor, radius: canvasShadowRadius, y: canvasShadowOffsetY)
         .padding(.horizontal, previewInsets.horizontal)

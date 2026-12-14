@@ -82,6 +82,9 @@ public struct BackgroundStyle: Codable, Sendable, Equatable {
     public var shadowRadius: Double
     /// Opacity of the drop shadow (0–1).
     public var shadowOpacity: Double
+    /// Window or browser bar drawn above the video (Knippi 0.10.0). Optional so
+    /// projects saved by older versions still load.
+    public var chrome: WindowChrome?
 
     public init(
         enabled: Bool = false,
@@ -94,7 +97,8 @@ public struct BackgroundStyle: Codable, Sendable, Equatable {
         cornerRadius: Double = 12.0,
         shadowEnabled: Bool = true,
         shadowRadius: Double = 15.0,
-        shadowOpacity: Double = 0.5
+        shadowOpacity: Double = 0.5,
+        chrome: WindowChrome? = nil
     ) {
         self.enabled = enabled
         self.colorType = colorType
@@ -107,6 +111,13 @@ public struct BackgroundStyle: Codable, Sendable, Equatable {
         self.shadowEnabled = shadowEnabled
         self.shadowRadius = shadowRadius
         self.shadowOpacity = shadowOpacity
+        self.chrome = chrome
+    }
+
+    /// Height of the window/browser bar in pixels for a video `sourceWidth` wide; 0 without one.
+    public func chromeBarHeight(forSourceWidth sourceWidth: CGFloat) -> CGFloat {
+        guard enabled, let chrome else { return 0 }
+        return chrome.barHeight(forContentWidth: sourceWidth)
     }
 
     public func clampedCornerRadius(for frameSize: CGSize) -> Double {

@@ -629,6 +629,13 @@ public final class AppSettings: @unchecked Sendable {
         set { defaults.set(newValue, forKey: "beautifyStyle") }
     }
 
+    /// Last window/browser frame chosen for videos (JSON of EditorKit's
+    /// `WindowChrome`); new recordings open with it (Knippi 0.10.0).
+    public var videoWindowChrome: Data? {
+        get { defaults.data(forKey: "videoWindowChrome") }
+        set { defaults.set(newValue, forKey: "videoWindowChrome") }
+    }
+
     public var screenshotTimestampEnabled: Bool {
         get { defaults.object(forKey: "screenshotTimestampEnabled") as? Bool ?? false }
         set { defaults.set(newValue, forKey: "screenshotTimestampEnabled") }

@@ -29,6 +29,9 @@ struct MetalPreviewView: NSViewRepresentable {
     /// can leave one or two edges un-clipped — the layer-level fix uses
     /// `cornerCurve = .continuous` to keep the squircle shape.
     var cornerRadius: CGFloat = 0
+    /// False with a window bar above the video: only the bottom corners are rounded,
+    /// the bar carries the top ones (Knippi 0.10.0).
+    var roundsTopCorners = true
 
     // MARK: - Coordinator
 
@@ -53,6 +56,7 @@ struct MetalPreviewView: NSViewRepresentable {
         let container = NSView()
         container.wantsLayer = true
         container.layer?.cornerRadius = cornerRadius
+        container.layer?.maskedCorners = Self.maskedCorners(roundsTop: roundsTopCorners)
         container.layer?.masksToBounds = true
         container.layer?.isOpaque = false
 
@@ -123,7 +127,14 @@ struct MetalPreviewView: NSViewRepresentable {
         renderer.wake()
         // Keep container-level rounding in sync with the slider value.
         nsView.layer?.cornerRadius = cornerRadius
+        nsView.layer?.maskedCorners = Self.maskedCorners(roundsTop: roundsTopCorners)
         nsView.layer?.masksToBounds = true
+    }
+
+    /// AppKit layers have their origin bottom left: MinY is the bottom edge.
+    static func maskedCorners(roundsTop: Bool) -> CACornerMask {
+        let bottom: CACornerMask = [.layerMinXMinYCorner, .layerMaxXMinYCorner]
+        return roundsTop ? bottom.union([.layerMinXMaxYCorner, .layerMaxXMaxYCorner]) : bottom
     }
 
     /// Detach the video output again; otherwise every rebuilt preview leaves

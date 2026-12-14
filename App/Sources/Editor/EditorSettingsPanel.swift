@@ -58,6 +58,29 @@ struct EditorSettingsPanel: View {
 
                     cardDivider
 
+                    // Window or browser bar above the video (Knippi 0.10.0)
+                    settingPickerRow("Frame", selection: chromeBinding(\.kind)) {
+                        Text("None").tag(WindowChromeKind.none)
+                        Text("Window").tag(WindowChromeKind.window)
+                        Text("Browser").tag(WindowChromeKind.browser)
+                    }
+                    if let chrome = coordinator.project.backgroundStyle.chrome, chrome.isVisible {
+                        HStack {
+                            Text(chrome.kind == .browser ? "Address" : "Title")
+                                .font(FamilyTheme.font(13))
+                                .fixedSize()
+                            Spacer(minLength: 8)
+                            TextField(chrome.kind == .browser ? "example.com" : "Title", text: chromeBinding(\.title))
+                                .textFieldStyle(.roundedBorder)
+                                .frame(maxWidth: 150)
+                        }
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 6)
+                        settingToggleRow("Dark", isOn: chromeBinding(\.dark))
+                    }
+
+                    cardDivider
+
                     // Color presets (only for solid fills)
                     if coordinator.project.backgroundStyle.colorType == .solid {
                         colorPresetRow
@@ -732,6 +755,18 @@ struct EditorSettingsPanel: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 8)
+    }
+
+    /// One field of the video's frame; every change is remembered for the next recording.
+    private func chromeBinding<Value>(_ keyPath: WritableKeyPath<WindowChrome, Value>) -> Binding<Value> {
+        Binding(
+            get: { (coordinator.project.backgroundStyle.chrome ?? WindowChrome())[keyPath: keyPath] },
+            set: { newValue in
+                var chrome = coordinator.project.backgroundStyle.chrome ?? WindowChrome()
+                chrome[keyPath: keyPath] = newValue
+                coordinator.setVideoChrome(chrome)
+            }
+        )
     }
 
     private func settingPickerRow<SelectionValue: Hashable, Content: View>(

@@ -1,6 +1,7 @@
 import AppKit
 import CoreGraphics
 import CoreImage
+import EditorKit
 import ImageIO
 import SwiftUI
 
@@ -94,6 +95,11 @@ enum BeautifyRenderer {
             height: imageSize.height
         )
 
+        // Window/browser bar above the screenshot; the corners round the whole window.
+        let barHeight = settings.chromeBarHeight(forImageWidth: imageSize.width)
+        let barRect = CGRect(x: imageRect.minX, y: imageRect.maxY, width: imageRect.width, height: barHeight)
+        let windowRect = imageRect.union(barRect)
+
         // The shadow is cast by the clipped image itself, so it follows the
         // screenshot's own transparent corners instead of a filled shape
         // that can show through them.
@@ -102,8 +108,11 @@ enum BeautifyRenderer {
             ctx.setShadow(offset: CGSize(width: 0, height: -6), blur: shadowRadius, color: NSColor.black.withAlphaComponent(0.25).cgColor)
         }
         ctx.beginTransparencyLayer(auxiliaryInfo: nil)
-        ctx.addPath(Path(roundedRect: imageRect, cornerRadius: cornerRadius, style: .continuous).cgPath)
+        ctx.addPath(Path(roundedRect: windowRect, cornerRadius: cornerRadius, style: .continuous).cgPath)
         ctx.clip()
+        if barHeight > 0 {
+            WindowChromeRenderer.drawBar(settings.chrome, in: ctx, rect: barRect)
+        }
         // No y-flip: CGContext.draw(_:in:) already renders CGImages right-side-up
         // in a bottom-left CGBitmapContext. (AnnotationRenderer does the same.)
         ctx.draw(image, in: imageRect)

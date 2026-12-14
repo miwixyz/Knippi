@@ -1,4 +1,5 @@
 // App/Sources/AnnotationEditor/BeautifyPanel.swift
+import EditorKit
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -71,6 +72,29 @@ struct BeautifyPanel: View {
                         .fixedSize()
                     }
 
+                    // Window or browser bar above the screenshot (Knippi 0.10.0)
+                    settingRow("Frame") {
+                        Picker("", selection: $settings.chrome.kind) {
+                            Text("None").tag(WindowChromeKind.none)
+                            Text("Window").tag(WindowChromeKind.window)
+                            Text("Browser").tag(WindowChromeKind.browser)
+                        }
+                        .pickerStyle(.segmented)
+                        .labelsHidden()
+                        .fixedSize()
+                    }
+
+                    if settings.chrome.isVisible {
+                        settingRow(settings.chrome.kind == .browser ? "Address" : "Title") {
+                            TextField(settings.chrome.kind == .browser ? "example.com" : "Title", text: $settings.chrome.title)
+                                .textFieldStyle(.roundedBorder)
+                                .frame(maxWidth: 200)
+                        }
+                        settingRow("") {
+                            Toggle("Dark", isOn: $settings.chrome.dark)
+                        }
+                    }
+
                     Divider()
                         .padding(.vertical, 1)
 
@@ -103,6 +127,7 @@ struct BeautifyPanel: View {
         .padding(.vertical, 12)
         .animation(.easeInOut(duration: 0.2), value: settings.isEnabled)
         .animation(.easeInOut(duration: 0.15), value: settings.backgroundStyle)
+        .animation(.easeInOut(duration: 0.15), value: settings.chrome.kind)
     }
 
     // MARK: - Background choices

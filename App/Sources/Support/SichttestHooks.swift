@@ -38,6 +38,11 @@ enum SichttestHooks {
             let window = RecordingEditorWindow(coordinator: coordinator)
             demoEditor = window
             window.showCentered()
+            // `debugDemoStartLook -bool true`: Start-Look wie nach einer echten Aufnahme
+            // (Hintergrund, Zooms, gemerkter Rahmen), damit Rahmen fotografiert werden können.
+            if UserDefaults.standard.bool(forKey: "debugDemoStartLook") {
+                coordinator.applyStartLook()
+            }
             // `defaults write dev.mwlr.knippi.sichttest debugDemoCutPauses -bool true` löst
             // „Pausen schneiden“ gleich aus, damit die Schnitte fotografiert werden können.
             if UserDefaults.standard.bool(forKey: "debugDemoCutPauses") {

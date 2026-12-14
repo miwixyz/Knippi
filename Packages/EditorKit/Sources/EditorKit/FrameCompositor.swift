@@ -34,6 +34,9 @@ public final class FrameCompositor: Sendable {
     /// `nonisolated(unsafe)` is only needed on older SDKs (Xcode 16.4 on CI)
     /// that don't mark it `Sendable` yet; newer SDKs warn that it's redundant.
     nonisolated(unsafe) private let roundedMask: CIImage?
+    /// Window/browser bar, drawn once and placed above the video (Knippi 0.10.0).
+    nonisolated(unsafe) private let chromeBar: CIImage?
+    private let chromeBarHeight: CGFloat
 
     // MARK: - Init
 
@@ -56,6 +59,16 @@ public final class FrameCompositor: Sendable {
             backgroundStyle: backgroundStyle,
             outputScale: outputScale
         )
+        let barHeight = backgroundStyle.chromeBarHeight(forSourceWidth: sourceSize.width)
+        self.chromeBarHeight = barHeight
+        if barHeight > 0, let chrome = backgroundStyle.chrome,
+           let bar = WindowChromeRenderer.barImage(chrome, width: Int(sourceSize.width.rounded()), height: Int(barHeight)) {
+            let padding = CGFloat(backgroundStyle.padding) * outputScale
+            self.chromeBar = CIImage(cgImage: bar)
+                .transformed(by: CGAffineTransform(translationX: padding, y: padding + sourceSize.height))
+        } else {
+            self.chromeBar = nil
+        }
     }
 
     private static func makeRoundedMask(
@@ -65,7 +78,9 @@ public final class FrameCompositor: Sendable {
     ) -> CIImage? {
         guard backgroundStyle.enabled else { return nil }
         let padding = CGFloat(backgroundStyle.padding) * outputScale
-        let frameRect = CGRect(origin: CGPoint(x: padding, y: padding), size: sourceSize)
+        // With a window bar the corners round the whole window, bar included.
+        let barHeight = backgroundStyle.chromeBarHeight(forSourceWidth: sourceSize.width)
+        let frameRect = CGRect(x: padding, y: padding, width: sourceSize.width, height: sourceSize.height + barHeight)
         let radius = CGFloat(backgroundStyle.clampedCornerRadius(for: frameRect.size)) * outputScale
         guard radius > 0 else { return nil }
         return makeRoundedRectMask(rect: frameRect, radius: radius)
@@ -252,6 +267,8 @@ public final class FrameCompositor: Sendable {
         // Position the frame centred inside the canvas (padding on all four sides).
         let frameOrigin = CGPoint(x: padding, y: padding)
         let frameRect = CGRect(origin: frameOrigin, size: sourceSize)
+        // The window: the video plus the bar above it (same as the video without a bar).
+        let windowRect = CGRect(x: padding, y: padding, width: sourceSize.width, height: sourceSize.height + chromeBarHeight)
 
         // 1. Optionally apply rounded corners to the frame image.
         let roundedFrame = applyRoundedCorners(to: frame, frameRect: frameRect)
@@ -263,7 +280,7 @@ public final class FrameCompositor: Sendable {
         let canvas = buildCanvas(in: canvasRect, sourceFrame: frame)
 
         if backgroundStyle.shadowEnabled && backgroundStyle.shadowOpacity > 0 {
-            let shadow = buildShadow(frameRect: frameRect)
+            let shadow = buildShadow(frameRect: windowRect)
             // shadow beneath canvas content, frame on top
             composite = roundedFrame
                 .composited(over: shadow)
@@ -279,7 +296,8 @@ public final class FrameCompositor: Sendable {
     /// as a mask via `CIBlendWithMask`.
     private func applyRoundedCorners(to frame: CIImage, frameRect: CGRect) -> CIImage {
         // Translate the frame to its position on the canvas.
-        let positioned = frame.transformed(by: CGAffineTransform(translationX: frameRect.origin.x, y: frameRect.origin.y))
+        var positioned = frame.transformed(by: CGAffineTransform(translationX: frameRect.origin.x, y: frameRect.origin.y))
+        if let chromeBar { positioned = chromeBar.composited(over: positioned) }
         // No rounding (radius 0) → no mask was built in init.
         guard let mask = roundedMask else { return positioned }
 
@@ -509,8 +527,9 @@ public final class FrameCompositor: Sendable {
         guard backgroundStyle.enabled else { return sourceSize }
 
         let padding = CGFloat(backgroundStyle.padding) * outputScale
+        let barHeight = backgroundStyle.chromeBarHeight(forSourceWidth: sourceSize.width)
         let rawWidth  = sourceSize.width  + 2 * padding
-        let rawHeight = sourceSize.height + 2 * padding
+        let rawHeight = sourceSize.height + barHeight + 2 * padding
 
         // Round up to even numbers (required by most video codecs).
         let w = CGFloat(Self.roundUpToEven(rawWidth))

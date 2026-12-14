@@ -28,12 +28,17 @@ struct EditorPreviewView: View {
         return size.width / size.height
     }
 
-    /// Aspect ratio including background padding
+    /// Height of the window/browser bar in source pixels (0 without one).
+    private var chromeBarHeight: CGFloat {
+        bg.chromeBarHeight(forSourceWidth: coordinator.project.videoSize.width)
+    }
+
+    /// Aspect ratio including background padding and the window bar
     private var compositeAspectRatio: CGFloat {
         let size = coordinator.project.videoSize
         guard size.height > 0 else { return 16.0 / 9.0 }
         let pad = bg.padding * 2
-        return (size.width + pad) / (size.height + pad)
+        return (size.width + pad) / (size.height + chromeBarHeight + pad)
     }
 
     var body: some View {
@@ -87,7 +92,7 @@ struct EditorPreviewView: View {
     /// Metal-backed NSViewRepresentable can leave one or more edges
     /// un-clipped (users reported the top corners rounded but the right
     /// side rendered as a straight vertical line).
-    private func metalPreview(cornerRadius: CGFloat) -> some View {
+    private func metalPreview(cornerRadius: CGFloat, roundsTopCorners: Bool = true) -> some View {
         ZStack {
             MetalPreviewView(
                 player: coordinator.player,
@@ -99,7 +104,8 @@ struct EditorPreviewView: View {
                 cursorTimeline: coordinator.cursorTimeline,
                 cursorCIImage: coordinator.cursorCIImage,
                 cursorOverlayProvider: coordinator.cursorOverlayProvider,
-                cornerRadius: cornerRadius
+                cornerRadius: cornerRadius,
+                roundsTopCorners: roundsTopCorners
             )
 
             BlurRegionOverlay(coordinator: coordinator)
@@ -122,7 +128,7 @@ struct EditorPreviewView: View {
             // Annotate's BeautifyBackground structure exactly.
             backgroundFill
 
-            metalPreview(cornerRadius: scaledCorner)
+            framedVideo(cornerRadius: scaledCorner, displayScale: displayScale)
                 .shadow(
                     color: bg.shadowEnabled
                         ? .black.opacity(bg.shadowOpacity)
@@ -131,6 +137,25 @@ struct EditorPreviewView: View {
                     y: bg.shadowEnabled ? scaledShadowRadius * 0.3 : 0
                 )
                 .padding(scaledPadding)
+        }
+    }
+
+    /// The video, with the window/browser bar above it when one is chosen. The bar
+    /// is the same image the export draws (`WindowChromeRenderer`).
+    @ViewBuilder
+    private func framedVideo(cornerRadius: CGFloat, displayScale: CGFloat) -> some View {
+        let size = coordinator.project.videoSize
+        if let chrome = bg.chrome, chromeBarHeight > 0,
+           let bar = WindowChromeRenderer.barImage(chrome, width: Int(size.width.rounded()), height: Int(chromeBarHeight)) {
+            VStack(spacing: 0) {
+                Image(decorative: bar, scale: 1)
+                    .resizable()
+                    .frame(height: chromeBarHeight * displayScale)
+                    .clipShape(UnevenRoundedRectangle(topLeadingRadius: cornerRadius, topTrailingRadius: cornerRadius))
+                metalPreview(cornerRadius: cornerRadius, roundsTopCorners: false)
+            }
+        } else {
+            metalPreview(cornerRadius: cornerRadius)
         }
     }
 

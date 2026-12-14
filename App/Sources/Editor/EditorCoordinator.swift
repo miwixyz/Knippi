@@ -349,11 +349,26 @@ final class EditorCoordinator {
         }
     }
 
+    /// The last frame chosen for a video, if any (remembered across recordings).
+    static func savedVideoChrome(settings: AppSettings = AppSettings()) -> WindowChrome? {
+        guard let data = settings.videoWindowChrome,
+              let chrome = try? JSONDecoder().decode(WindowChrome.self, from: data),
+              chrome.isVisible else { return nil }
+        return chrome
+    }
+
+    /// Changes the video's frame and remembers it for the next recording.
+    func setVideoChrome(_ chrome: WindowChrome, settings: AppSettings = AppSettings()) {
+        project.backgroundStyle.chrome = chrome
+        settings.videoWindowChrome = try? JSONEncoder().encode(chrome)
+    }
+
     /// Give a fresh recording its finished look: Graphite background and zooms
     /// from the clicks, both editable afterwards. Returns the number of zooms placed.
     @discardableResult
     func applyStartLook() -> Int {
         project.backgroundStyle = .styled
+        project.backgroundStyle.chrome = Self.savedVideoChrome()
         return canAutoZoom ? autoZoom() : 0
     }
 
