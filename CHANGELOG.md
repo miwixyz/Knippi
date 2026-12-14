@@ -2,6 +2,15 @@
 
 Alle nennenswerten Änderungen an Knippi.
 
+## [0.9.4] — 2026-12-14
+
+### Geändert
+
+- **Mikrofon in der Aufnahmeleiste deutlicher.** Der Knopf zeigt jetzt „Ein“ oder „Aus“, ein Klick schaltet das
+  Mikrofon mit dem Standardmikrofon des Mac ein oder aus. Ein anderes Mikrofon wählst du über den Pfeil daneben.
+  Vorher öffnete der Knopf nur eine Liste, und ein ausgeschaltetes Mikrofon war leicht zu übersehen. Ab Werk bleibt
+  das Mikrofon aus, damit niemand ungewollt mit Ton aufnimmt.
+
 ## [0.9.3] — 2026-12-14
 
 ### Behoben

@@ -10361,6 +10361,16 @@
         }
       }
     },
+    "Choose Microphone" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mikrofon wählen"
+          }
+        }
+      }
+    },
     "Choose a storage provider" : {
       "localizations" : {
         "de" : {

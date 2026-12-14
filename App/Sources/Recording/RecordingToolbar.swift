@@ -186,7 +186,41 @@ struct RecordingToolbarView: View {
 
     // MARK: - Mic Menu
 
+    /// Icon plus "On"/"Off": an off microphone was easy to miss (Michael 14.12.: two test videos
+    /// without voice). The left part toggles with one click; the arrow opens the device list.
+    /// (A `Menu` with `primaryAction` did not react to a plain click in this toolbar, measured 14.12.)
     private var micMenuButton: some View {
+        let tint = micEnabled ? Color.white : FamilyTheme.textSecondary
+        return HStack(spacing: 0) {
+            Button(action: toggleMic) {
+                HStack(spacing: 4) {
+                    Image(systemName: micEnabled ? "mic.fill" : "mic.slash.fill")
+                        .font(.system(size: 13, weight: .semibold))
+                    Text(micEnabled ? "On" : "Off")
+                        .font(FamilyTheme.font(11, weight: .semibold))
+                }
+                .foregroundStyle(tint)
+                .frame(width: 60, height: 30)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .help("Microphone")
+            .accessibilityLabel("Microphone")
+            .accessibilityValue(Text(micEnabled ? "On" : "Off"))
+            micDeviceMenu(tint: tint)
+        }
+        .frame(width: 86, height: 30)
+        .background {
+            if micEnabled {
+                CaptureAccentPill()
+            } else {
+                Capsule().fill(FamilyTheme.textPrimary.opacity(0.07))
+            }
+        }
+        .captureHoverLift(isEnabled: !micEnabled)
+    }
+
+    private func micDeviceMenu(tint: Color) -> some View {
         Menu {
             Button {
                 micEnabled = false
@@ -216,25 +250,34 @@ struct RecordingToolbarView: View {
                 }
             }
         } label: {
-            Image(systemName: micEnabled ? "mic.fill" : "mic.slash.fill")
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(micEnabled ? Color.white : FamilyTheme.textSecondary)
+            Image(systemName: "chevron.down")
+                .font(.system(size: 9, weight: .bold))
+                .foregroundStyle(tint)
         }
         .menuStyle(.borderlessButton)
         .menuIndicator(.hidden)
-        // Ein Menü-Etikett zeichnet keine eigene Fläche – die Pille liegt deshalb außen.
-        .frame(width: 52, height: 30)
-        .background {
-            if micEnabled {
-                CaptureAccentPill()
-            } else {
-                Capsule().fill(FamilyTheme.textPrimary.opacity(0.07))
-            }
+        .frame(width: 22, height: 30)
+        .help("Choose Microphone")
+        .accessibilityLabel("Choose Microphone")
+    }
+
+    /// Click on the mic pill: off → on with the last or the system's default microphone; on → off.
+    private func toggleMic() {
+        if micEnabled {
+            micEnabled = false
+            selectedMicID = nil
+        } else {
+            let available = micDevices().map(\.uniqueID)
+            let selection = RecordingMicSelection.restored(
+                enabled: true,
+                storedDeviceID: settings.recordingMicDeviceID,
+                availableDeviceIDs: available,
+                defaultDeviceID: AVCaptureDevice.default(for: .audio)?.uniqueID
+            )
+            micEnabled = selection.enabled
+            selectedMicID = selection.deviceID
         }
-        .captureHoverLift(isEnabled: !micEnabled)
-        .help("Microphone")
-        .accessibilityLabel("Microphone")
-        .accessibilityValue(Text(micEnabled ? "On" : "Off"))
+        persistMicSelection()
     }
 
     private func restoreMicSelection() {

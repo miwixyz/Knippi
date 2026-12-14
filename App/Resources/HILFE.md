@@ -43,7 +43,7 @@ Ab Werk kopiert Knippi jedes Bildschirmfoto in die Zwischenablage und sichert es
 ## Video und GIF
 
 1. Im Menü **Bereich aufzeichnen** (option + shift + 5) oder **Ganzen Bildschirm aufzeichnen** wählen und den Bereich aufziehen.
-2. In der Leiste einstellen: **Mikrofon** (wahlweise), **Systemaudio**, **Kamera** für dein Sprecherbild.
+2. In der Leiste einstellen: **Mikrofon** (wahlweise), **Systemaudio**, **Kamera** für dein Sprecherbild. Das Mikrofon ist ab Werk aus; der Knopf zeigt „Ein“ oder „Aus“, ein Klick schaltet es mit dem Standardmikrofon des Mac ein. Über den Pfeil daneben wählst du ein anderes Mikrofon. Knippi merkt sich die Wahl für die nächste Aufnahme.
 3. Mit dem roten Knopf aufzeichnen, mit **GIF aufzeichnen** als GIF. Pausieren und Stoppen in der kleinen Steuerleiste; die Pause fehlt im fertigen Video.
 
 Nach dem Stoppen sichert Knippi das Video sofort in deinen Ablageordner und meldet „Aufzeichnung gesichert in …“. Klappt das Sichern nicht, bleibt die Vorschau mit „Sichern“ und „Kopieren“ offen. Ist unter Einstellungen → Aufzeichnung „Video-Editor nach der Aufzeichnung öffnen“ an, öffnet sich stattdessen der Video-Editor zum Kürzen und Exportieren. Er zeigt die Aufnahme gleich mit Hintergrund „Graphit“ und Zoom auf deine Klicks; beides kannst du im Editor ändern. Möchtest du das Video lieber ungestaltet, schalte unter Einstellungen → Aufzeichnung „Neue Aufnahmen gestalten“ aus.
