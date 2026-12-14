@@ -6,6 +6,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Knippi</title>
         <item>
+            <title>0.9.1</title>
+            <pubDate>Mon, 14 Dec 2026 16:28:36 +0100</pubDate>
+            <link>https://github.com/miwixyz/Knippi</link>
+            <sparkle:version>583</sparkle:version>
+            <sparkle:shortVersionString>0.9.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<meta charset="utf-8"><h3>Geändert</h3><ul><li><b>Popups lassen sich fotografieren, auch Knippis eigenes.</b> Ist das Knippi-Fenster aus der Menüleiste offen, während du ein Bildschirmfoto per Tastenkürzel startest (Bereich, Fenster, Vollbild, Selbstauslöser, Farbe), bleibt es jetzt auf dem Bild und schließt sich erst danach. Bisher schloss Knippi es vorher. Popups anderer Apps (etwa ein Kalender aus der Menüleiste) kamen schon vorher mit aufs Bild. Video, Scroll-Aufnahme, Text erkennen und „Letzten Bereich wiederholen“ schließen das Knippi-Fenster weiter zuerst.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Knippi/releases/download/v0.9.1/Knippi-0.9.1.zip" length="6193005" type="application/octet-stream" sparkle:edSignature="9jbd8HHRgePpkQY6d9enucozaLVNGesGvLGAlyVorFzW/oxREW20sLqLdomPYBol27WtDUvla8aiOLVfEj/HDw=="/>
+        </item>
+        <item>
             <title>0.9.0</title>
             <pubDate>Mon, 14 Dec 2026 16:00:56 +0100</pubDate>
             <link>https://github.com/miwixyz/Knippi</link>
@@ -27,20 +38,9 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
             <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Neue Aufnahmen öffnen fertig gestaltet.</b> Ist „Video-Editor nach der Aufzeichnung öffnen“ an, zeigt der Video-Editor eine neue Aufnahme gleich mit dem Hintergrund „Graphit“, Abstand, runden Ecken und Schatten. Knippi zoomt dabei schon auf die Stellen, an denen du geklickt hast. Beides lässt sich im Editor ändern oder entfernen. Abschalten unter Einstellungen → Aufzeichnung → „Neue Aufnahmen gestalten“.</li></ul>]]></description>
             <enclosure url="https://github.com/miwixyz/Knippi/releases/download/v0.8.1/Knippi-0.8.1.zip" length="6172163" type="application/octet-stream" sparkle:edSignature="CEgJr4tcUhQpmhBfmYcW5gOYCqs+RS1ORyzoheYmnwht5ZZRPCRoMHBNmv7hW6otHLtdZHrUK3jk/WNDw2WzBA=="/>
         </item>
-        <item>
-            <title>0.8.0</title>
-            <pubDate>Sat, 28 Nov 2026 12:02:22 +0100</pubDate>
-            <link>https://github.com/miwixyz/Knippi</link>
-            <sparkle:version>575</sparkle:version>
-            <sparkle:shortVersionString>0.8.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Begrüßungsfenster beim ersten Start.</b> Einmal, nur bei neuen Installationen: das Kürzel für ein Bildschirmfoto, das Knippi-Symbol in der Menüleiste, wo Bildschirmfotos landen und ob die Freigabe „Bildschirm- und Systemaudioaufnahme“ schon erteilt ist. Wer von einer älteren Knippi aktualisiert, sieht es nicht.</li></ul><h3>Geändert</h3><ul><li><b>„Automatisch sichern“ ist ab Werk an.</b> Neue Installationen sichern jedes Bildschirmfoto als Datei im Ablageordner, damit der Verlauf etwas zeigen kann. Bestehende Installationen behalten ihre bisherige Einstellung.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Knippi/releases/download/v0.8.0/Knippi-0.8.0.zip" length="6171082" type="application/octet-stream" sparkle:edSignature="ApaieO5gTYNHHaklewQm6E7na/jVeJFMex78R0X435dClTHBaVz9orObN7J86yPGi+I/NaGJ7QPHhaBQcO+ICg=="/>
-        </item>
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: e7qUVdN8Wpr60WH2NDfsHqsfXUzl3Yx9QmJlBuQIhottVmGB9nmrDYsljTgQi9EQvztuZsHmWsE/nmRffjyrCQ==
-length: 4634
+edSignature: pE9STeVOPVM1UVUcZW0M/mJpm4pERnm8Ylb/w63Eb4j87xDR1L3PLd/0RNLL1or+M3iwxm2668t1m9fiU1agBQ==
+length: 4588
 -->
