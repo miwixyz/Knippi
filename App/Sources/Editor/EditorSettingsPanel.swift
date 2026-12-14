@@ -7,6 +7,8 @@ struct EditorSettingsPanel: View {
 
     @State private var lastAutoZoomRun: AutoZoomRunResult = .idle
     @State private var autoZoomRevertTask: Task<Void, Never>?
+    @State private var lastPauseCut: EditorCoordinator.PauseCutResult?
+    @State private var pauseCutRunning = false
 
     private enum AutoZoomRunResult: Equatable {
         case idle
@@ -319,6 +321,10 @@ struct EditorSettingsPanel: View {
 
                 cardDivider
 
+                pauseCutRow
+
+                cardDivider
+
                 HStack {
                     Text("Add Effect")
                         .font(FamilyTheme.font(13))
@@ -540,6 +546,81 @@ struct EditorSettingsPanel: View {
         .buttonStyle(.plain)
         .disabled(!coordinator.canAutoZoom)
         .opacity(coordinator.canAutoZoom ? 1.0 : 0.4)
+    }
+
+    // MARK: - Pause cuts
+
+    private var pauseCutRow: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(alignment: .center) {
+                Text("Cut Pauses")
+                    .font(FamilyTheme.font(13))
+                Spacer()
+                pauseCutButton
+            }
+
+            Text(pauseCutSubtext)
+                .font(FamilyTheme.font(11))
+                .foregroundStyle(FamilyTheme.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+    }
+
+    private var pauseCutSubtext: String {
+        if pauseCutRunning { return String(localized: "Listening to the recording …") }
+        switch lastPauseCut {
+        case .noAudio?:
+            return String(localized: "This recording has no sound.")
+        case .noClearSound?:
+            return String(localized: "No clear speech found — nothing was cut.")
+        case .failed?:
+            return String(localized: "The sound couldn't be read. Nothing was cut.")
+        case .cut(let count, let seconds)? where count > 0:
+            let saved = seconds.formatted(.number.precision(.fractionLength(1)))
+            return String(localized: "\(count) pauses cut, \(saved) s shorter. Each cut can be moved or deleted on the timeline.")
+        case .cut?:
+            return String(localized: "No pauses longer than 1.2 s without clicks or typing.")
+        case nil:
+            return String(localized: "Removes quiet stretches; keeps spots where you click or type.")
+        }
+    }
+
+    private var pauseCutButton: some View {
+        let undo = coordinator.pauseCutCount > 0 && !pauseCutRunning
+        return Button {
+            if undo {
+                coordinator.removePauseCuts()
+                lastPauseCut = nil
+                return
+            }
+            pauseCutRunning = true
+            Task {
+                let result = await coordinator.cutPauses()
+                lastPauseCut = result
+                pauseCutRunning = false
+            }
+        } label: {
+            HStack(spacing: 4) {
+                if pauseCutRunning {
+                    ProgressView().controlSize(.mini)
+                } else {
+                    Image(systemName: undo ? "arrow.uturn.backward" : "waveform.badge.minus")
+                        .font(.system(size: 10))
+                }
+                Text(undo ? "Undo" : "Cut Out")
+                    .font(FamilyTheme.font(11, weight: .medium))
+            }
+            .foregroundStyle(FamilyTheme.accent)
+            .padding(.horizontal, FamilyTheme.Space.s)
+            .padding(.vertical, FamilyTheme.Space.xs)
+            .background(Capsule().fill(FamilyTheme.accent.opacity(0.12)))
+            .overlay(Capsule().strokeBorder(FamilyTheme.accent.opacity(0.26), lineWidth: 0.8))
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .allowsHitTesting(!pauseCutRunning)
     }
 
     private enum ZoomFocusTag {

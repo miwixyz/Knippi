@@ -38,6 +38,12 @@ enum SichttestHooks {
             let window = RecordingEditorWindow(coordinator: coordinator)
             demoEditor = window
             window.showCentered()
+            // `defaults write dev.mwlr.knippi.sichttest debugDemoCutPauses -bool true` löst
+            // „Pausen schneiden“ gleich aus, damit die Schnitte fotografiert werden können.
+            if UserDefaults.standard.bool(forKey: "debugDemoCutPauses") {
+                let result = await coordinator.cutPauses()
+                NSLog("Sichttest cutPauses: %@", String(describing: result))
+            }
         }
     }
 

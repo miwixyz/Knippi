@@ -48,6 +48,8 @@ Ab Werk kopiert Knippi jedes Bildschirmfoto in die Zwischenablage und sichert es
 
 Nach dem Stoppen sichert Knippi das Video sofort in deinen Ablageordner und meldet „Aufzeichnung gesichert in …“. Klappt das Sichern nicht, bleibt die Vorschau mit „Sichern“ und „Kopieren“ offen. Ist unter Einstellungen → Aufzeichnung „Video-Editor nach der Aufzeichnung öffnen“ an, öffnet sich stattdessen der Video-Editor zum Kürzen und Exportieren. Er zeigt die Aufnahme gleich mit Hintergrund „Graphit“ und Zoom auf deine Klicks; beides kannst du im Editor ändern. Möchtest du das Video lieber ungestaltet, schalte unter Einstellungen → Aufzeichnung „Neue Aufnahmen gestalten“ aus.
 
+**Pausen schneiden:** Im Video-Editor unter „Timeline-Effekte“ auf „Schneiden“ drücken. Knippi hört die Aufnahme ab und schneidet stille Stellen ab 1,2 Sekunden heraus; Stellen, an denen du klickst oder tippst, bleiben stehen. Die Schnitte erscheinen in der Spur „Schnitt“ und lassen sich verschieben oder löschen. „Widerrufen“ nimmt alle Pausenschnitte zurück, von Hand gesetzte Schnitte bleiben. Hat die Aufnahme keinen Ton oder nur gleichmäßiges Geräusch, sagt Knippi das und schneidet nichts.
+
 **Kamerabild:** Klick auf das Kamera-Symbol öffnet die Einstellungen (Kamera, Form, Größe, Spiegeln). Sie bleiben offen, bis du daneben klickst. Vor dem Start ziehst du das Kamerabild an seinen Platz. Während der Aufzeichnung weicht es der Maus aus und kehrt danach zurück. Mit gedrückter **command**-Taste bleibt es stehen und lässt sich verschieben. Ein Klick darauf schaltet auf Vollbild-Kamera.
 
 **Freigaben:** Mikrofon und Kamera fragt macOS beim ersten Einschalten. Später findest du sie unter Systemeinstellungen → Datenschutz & Sicherheit → Mikrofon bzw. Kamera.

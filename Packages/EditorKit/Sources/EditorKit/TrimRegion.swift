@@ -21,11 +21,15 @@ public struct TrimRegion: Codable, Sendable, Identifiable {
     public var id: UUID
     public var startTime: TimeInterval
     public var endTime: TimeInterval
+    /// `true` when "Cut pauses" placed this cut; `nil`/`false` = set by hand.
+    /// Optional so projects saved before 0.9.0 still decode.
+    public var isPauseCut: Bool?
 
-    public init(id: UUID = UUID(), startTime: TimeInterval, endTime: TimeInterval) {
+    public init(id: UUID = UUID(), startTime: TimeInterval, endTime: TimeInterval, isPauseCut: Bool? = nil) {
         self.id = id
         self.startTime = startTime
         self.endTime = endTime
+        self.isPauseCut = isPauseCut
     }
 
     /// Duration of the trimmed region in seconds.

@@ -2,6 +2,21 @@
 
 Alle nennenswerten Änderungen an Knippi.
 
+## [0.9.0] — 2026-12-14
+
+### Neu
+
+- **Pausen schneiden.** Im Video-Editor unter „Timeline-Effekte“ schneidet ein Knopf stille Stellen ab 1,2 Sekunden
+  heraus. Vor und nach dem Sprechen bleibt etwas Luft, damit nichts abgehackt klingt. Stellen, an denen du klickst
+  oder tippst, bleiben stehen, auch wenn dabei niemand spricht. Leise Musik zählt nicht als Pause. Jeder Schnitt lässt
+  sich in der Zeitleiste verschieben oder löschen, „Widerrufen“ nimmt alle Pausenschnitte zurück. Alles läuft auf
+  deinem Mac.
+
+### Geändert
+
+- Der Hinweis bei „Zooms vorschlagen“ heißt jetzt „Analysiert Klicks und ruhende Maus.“, damit er nicht mit den Pausen
+  im Ton verwechselt wird.
+
 ## [0.8.1] — 2026-12-14
 
 ### Neu

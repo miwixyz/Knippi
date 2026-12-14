@@ -4939,7 +4939,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Analysiert Klicks und Pausen."
+            "value" : "Analysiert Klicks und ruhende Maus."
           }
         },
         "es" : {
@@ -31231,6 +31231,51 @@
             "value" : "Der Video-Editor öffnet mit Hintergrund und Zoom auf deine Klicks – beides bleibt änderbar"
           }
         }
+      }
+    },
+    "Cut Pauses" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Pausen schneiden" } }
+      }
+    },
+    "Cut Out" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Schneiden" } }
+      }
+    },
+    "Listening to the recording …" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Höre die Aufnahme ab …" } }
+      }
+    },
+    "This recording has no sound." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Diese Aufnahme hat keinen Ton." } }
+      }
+    },
+    "No clear speech found — nothing was cut." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Kein deutlicher Ton gefunden, nichts geschnitten." } }
+      }
+    },
+    "The sound couldn't be read. Nothing was cut." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Der Ton ließ sich nicht lesen. Nichts geschnitten." } }
+      }
+    },
+    "%lld pauses cut, %@ s shorter. Each cut can be moved or deleted on the timeline." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "%1$lld Pausen geschnitten, %2$@ s kürzer. Jeder Schnitt lässt sich in der Zeitleiste verschieben oder löschen." } }
+      }
+    },
+    "No pauses longer than 1.2 s without clicks or typing." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Keine Pause über 1,2 s ohne Klicks oder Tippen." } }
+      }
+    },
+    "Removes quiet stretches; keeps spots where you click or type." : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Schneidet stille Stellen heraus, lässt Stellen mit Klicks oder Tippen stehen." } }
       }
     },
     "Open Editor After Recording" : {

@@ -217,6 +217,7 @@ final class EditorCoordinator {
         let clamped = max(margin, min(duration - dur - margin, newStart))
         project.trimRegions[index].startTime = clamped
         project.trimRegions[index].endTime = clamped + dur
+        project.trimRegions[index].isPauseCut = nil  // moved by hand: keep on re-run
         if currentTime >= clamped && currentTime < clamped + dur {
             seek(to: clamped + dur)
         }
@@ -224,6 +225,7 @@ final class EditorCoordinator {
 
     func resizeCutRegion(id: UUID, newStart: TimeInterval? = nil, newEnd: TimeInterval? = nil) {
         guard let index = project.trimRegions.firstIndex(where: { $0.id == id }) else { return }
+        project.trimRegions[index].isPauseCut = nil  // resized by hand: keep on re-run
         if let newStart {
             project.trimRegions[index].startTime = max(Self.cutEdgeMargin, min(project.trimRegions[index].endTime - 0.2, newStart))
         }
@@ -293,6 +295,58 @@ final class EditorCoordinator {
     /// cursor and telemetry exists to drive it.
     var shouldRenderCursorOverlay: Bool {
         project.showsCursor && project.cursorTelemetryURL != nil
+    }
+
+    // MARK: - Pause cuts
+
+    enum PauseCutResult: Equatable {
+        case noAudio
+        case noClearSound
+        case cut(count: Int, seconds: TimeInterval)
+        case failed
+    }
+
+    /// Cuts placed by "Cut pauses" (not those set by hand).
+    var pauseCutCount: Int {
+        project.trimRegions.filter { $0.isPauseCut == true }.count
+    }
+
+    /// Replace earlier pause cuts with fresh ones from the recording's sound.
+    /// Clicks and key presses protect their surroundings. Cuts set by hand stay.
+    func cutPauses() async -> PauseCutResult {
+        let levels: [Float]?
+        do {
+            levels = try await AudioLevelReader.levels(of: project.sourceVideoURL, window: PauseDetector.window)
+        } catch {
+            return .failed
+        }
+        let outcome = PauseDetector.detect(
+            levels: levels,
+            duration: duration,
+            events: loadedTelemetry()?.events ?? []
+        )
+        switch outcome {
+        case .noAudio:
+            return .noAudio
+        case .noClearSound:
+            return .noClearSound
+        case .cuts(let ranges):
+            removePauseCuts()
+            project.trimRegions.append(contentsOf: ranges.map {
+                TrimRegion(startTime: $0.start, endTime: $0.end, isPauseCut: true)
+            })
+            if project.trimRegions.contains(where: { currentTime >= $0.startTime && currentTime < $0.endTime }) {
+                seek(to: effectiveStartTime)
+            }
+            return .cut(count: ranges.count, seconds: ranges.reduce(0) { $0 + $1.duration })
+        }
+    }
+
+    func removePauseCuts() {
+        project.trimRegions.removeAll { $0.isPauseCut == true }
+        if let id = selectedCutRegionID, !project.trimRegions.contains(where: { $0.id == id }) {
+            selectedCutRegionID = nil
+        }
     }
 
     /// Give a fresh recording its finished look: Graphite background and zooms
