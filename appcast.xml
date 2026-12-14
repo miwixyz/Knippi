@@ -6,6 +6,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Knippi</title>
         <item>
+            <title>0.10.0</title>
+            <pubDate>Mon, 14 Dec 2026 18:06:24 +0100</pubDate>
+            <link>https://github.com/miwixyz/Knippi</link>
+            <sparkle:version>591</sparkle:version>
+            <sparkle:shortVersionString>0.10.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Fenster- und Browserrahmen.</b> Unter „Hintergrund“ setzt „Rahmen“ eine Fensterleiste mit Titel oder eine Browserleiste mit Adresse über Bildschirmfotos und Videos, hell oder dunkel. Die Leiste zeichnet Knippi selbst, ohne fremde Grafiken; sie wächst mit dem Bild mit. Im Video bleibt der Zoom innerhalb des Bildes unter der Leiste. Knippi merkt sich die Wahl, neue Videoaufnahmen bekommen den zuletzt gewählten Rahmen.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Knippi/releases/download/v0.10.0/Knippi-0.10.0.zip" length="6223162" type="application/octet-stream" sparkle:edSignature="JyAqTuzJuuDLN3exgeLCFwlanKAvHtpGQubYOYZ4Oiv4PK26E3of+TI5RlMtAeUtEpjVpGwPoME92DrEjmUvDg=="/>
+        </item>
+        <item>
             <title>0.9.4</title>
             <pubDate>Mon, 14 Dec 2026 17:37:23 +0100</pubDate>
             <link>https://github.com/miwixyz/Knippi</link>
@@ -27,20 +38,9 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
             <description><![CDATA[<meta charset="utf-8"><h3>Behoben</h3><ul><li><b>Vorschaubilder im Knippi-Fenster bleiben in ihrer Kachel.</b> Breite Bildschirmfotos ragten unter „Zuletzt aufgenommen“ über ihre Kachel hinaus, überdeckten die Nachbarn und standen teils links aus dem Fenster heraus. Jetzt sind alle Kacheln gleich groß, das Bild wird auf die Kachel zugeschnitten.</li></ul>]]></description>
             <enclosure url="https://github.com/miwixyz/Knippi/releases/download/v0.9.3/Knippi-0.9.3.zip" length="6193536" type="application/octet-stream" sparkle:edSignature="X/CTPa8S+iUtLJCWJBVXcMXI61scDPvdzFyLqfMUiOgPB2t5ejqA3YgYtjJUaw7uJ6McQGg8AK0HJuSVtYBUCQ=="/>
         </item>
-        <item>
-            <title>0.9.2</title>
-            <pubDate>Mon, 14 Dec 2026 16:45:27 +0100</pubDate>
-            <link>https://github.com/miwixyz/Knippi</link>
-            <sparkle:version>585</sparkle:version>
-            <sparkle:shortVersionString>0.9.2</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<meta charset="utf-8"><h3>Behoben</h3><ul><li><b>Das Knippi-Fenster aus der Menüleiste lässt sich jetzt wirklich fotografieren.</b> In 0.9.1 blieb es zwar offen, war aber seit dem Glas-Umbau für jede Bildschirmaufnahme gesperrt und fehlte deshalb im Bild, auch bei anderen Programmen. Gesperrt ist es nur noch, wenn du es während einer laufenden Videoaufnahme öffnest, damit es nicht im Video landet.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Knippi/releases/download/v0.9.2/Knippi-0.9.2.zip" length="6193201" type="application/octet-stream" sparkle:edSignature="g28oexMQQhLwArAS+h4V4Sp5yL76Vf/UcXvE7rzApJEioBl+P+uKjEQrRUH2By9vRcEIsNLNslLp32qr4ndlBg=="/>
-        </item>
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: ouJw2hqFQZroqoDATsk9TuPk1nLenWNtbLYbjyLwhjaNPB7Pyc1JaMS56Q70HZqGWXB4cP8q2yCYjVxcPuXzCg==
-length: 4040
+edSignature: 2+OPCVOZAtT6s9TXc03gPK73EdOoSsYjjuAvCkJU+KeL+IqAZE7zUUbc1iy7JQmmdgDXIKSem1auPWqU4gtFAw==
+length: 4114
 -->
