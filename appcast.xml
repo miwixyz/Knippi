@@ -6,6 +6,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Knippi</title>
         <item>
+            <title>0.9.3</title>
+            <pubDate>Mon, 14 Dec 2026 17:10:52 +0100</pubDate>
+            <link>https://github.com/miwixyz/Knippi</link>
+            <sparkle:version>587</sparkle:version>
+            <sparkle:shortVersionString>0.9.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<meta charset="utf-8"><h3>Behoben</h3><ul><li><b>Vorschaubilder im Knippi-Fenster bleiben in ihrer Kachel.</b> Breite Bildschirmfotos ragten unter „Zuletzt aufgenommen“ über ihre Kachel hinaus, überdeckten die Nachbarn und standen teils links aus dem Fenster heraus. Jetzt sind alle Kacheln gleich groß, das Bild wird auf die Kachel zugeschnitten.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Knippi/releases/download/v0.9.3/Knippi-0.9.3.zip" length="6193536" type="application/octet-stream" sparkle:edSignature="X/CTPa8S+iUtLJCWJBVXcMXI61scDPvdzFyLqfMUiOgPB2t5ejqA3YgYtjJUaw7uJ6McQGg8AK0HJuSVtYBUCQ=="/>
+        </item>
+        <item>
             <title>0.9.2</title>
             <pubDate>Mon, 14 Dec 2026 16:45:27 +0100</pubDate>
             <link>https://github.com/miwixyz/Knippi</link>
@@ -27,20 +38,9 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
             <description><![CDATA[<meta charset="utf-8"><h3>Geändert</h3><ul><li><b>Popups lassen sich fotografieren, auch Knippis eigenes.</b> Ist das Knippi-Fenster aus der Menüleiste offen, während du ein Bildschirmfoto per Tastenkürzel startest (Bereich, Fenster, Vollbild, Selbstauslöser, Farbe), bleibt es jetzt auf dem Bild und schließt sich erst danach. Bisher schloss Knippi es vorher. Popups anderer Apps (etwa ein Kalender aus der Menüleiste) kamen schon vorher mit aufs Bild. Video, Scroll-Aufnahme, Text erkennen und „Letzten Bereich wiederholen“ schließen das Knippi-Fenster weiter zuerst.</li></ul>]]></description>
             <enclosure url="https://github.com/miwixyz/Knippi/releases/download/v0.9.1/Knippi-0.9.1.zip" length="6193005" type="application/octet-stream" sparkle:edSignature="9jbd8HHRgePpkQY6d9enucozaLVNGesGvLGAlyVorFzW/oxREW20sLqLdomPYBol27WtDUvla8aiOLVfEj/HDw=="/>
         </item>
-        <item>
-            <title>0.9.0</title>
-            <pubDate>Mon, 14 Dec 2026 16:00:56 +0100</pubDate>
-            <link>https://github.com/miwixyz/Knippi</link>
-            <sparkle:version>580</sparkle:version>
-            <sparkle:shortVersionString>0.9.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Pausen schneiden.</b> Im Video-Editor unter „Timeline-Effekte“ schneidet ein Knopf stille Stellen ab 1,2 Sekunden heraus. Vor und nach dem Sprechen bleibt etwas Luft, damit nichts abgehackt klingt. Stellen, an denen du klickst oder tippst, bleiben stehen, auch wenn dabei niemand spricht. Leise Musik zählt nicht als Pause. Jeder Schnitt lässt sich in der Zeitleiste verschieben oder löschen, „Widerrufen“ nimmt alle Pausenschnitte zurück. Alles läuft auf deinem Mac.</li></ul><h3>Geändert</h3><ul><li>Der Hinweis bei „Zooms vorschlagen“ heißt jetzt „Analysiert Klicks und ruhende Maus.“, damit er nicht mit den Pausen im Ton verwechselt wird.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Knippi/releases/download/v0.9.0/Knippi-0.9.0.zip" length="6192313" type="application/octet-stream" sparkle:edSignature="xnXCoYojd+UCXOggT7LkxVTkKYALxZSJ/cqcQlTeTLH6tXPGaPbsZe1shBW2ThhBsWCqlwErDGkYpiowU4EABQ=="/>
-        </item>
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: /K+fk6p2WlFreX+nFABVfH0fHHStAJ5a2QQD7Pq8r6xnS/NOyJBU5t0EqBKlvisWj0lPWp50NkmZm+XJWV3tDQ==
-length: 4521
+edSignature: 4n5wu2meEVJA8zamq/fvWc5d9WNq3Ik4wwvdo21bSlo70zrpvEB2Dp1fhU9yFIvcJ89vHUU/CtmzCfYDO3qbBA==
+length: 4164
 -->
