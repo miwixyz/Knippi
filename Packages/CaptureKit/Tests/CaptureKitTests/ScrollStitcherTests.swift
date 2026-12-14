@@ -158,19 +158,20 @@ struct ScrollStitcherCostTests {
         )!
     }
 
-    /// Seconds to stitch `count` frames that each add `step` new rows.
+    /// CPU seconds to stitch `count` frames that each add `step` new rows.
     private static func stitchTime(count: Int, width: Int = 200, frameHeight: Int = 200, step: Int = 40) -> Double {
         let frames = (0..<4).map { strip(width: width, height: frameHeight, shade: UInt8(40 + $0 * 50)) }
         let stitcher = ScrollStitcher()
         stitcher.setInitialFrame(frames[0])
-        let clock = ContinuousClock()
-        let elapsed = clock.measure {
-            for index in 0..<count {
-                _ = stitcher.stitch(newFrame: frames[index % 4], detectedOffset: step)
-            }
+        // Rechenzeit dieses Threads statt Uhrzeit: läuft der Rechner unter Volllast, wartet der Thread
+        // länger, rechnet aber nicht mehr. Mit der Uhrzeit schlug der Test so am 14.12. fehl.
+        let started = clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID)
+        for index in 0..<count {
+            _ = stitcher.stitch(newFrame: frames[index % 4], detectedOffset: step)
         }
+        let used = clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID) - started
         #expect(stitcher.totalHeight == frameHeight + count * step)
-        return Double(elapsed.components.attoseconds) / 1e18 + Double(elapsed.components.seconds)
+        return Double(used) / 1e9
     }
 
     @Test("Stitching grows linearly with page length, not quadratically")

@@ -149,11 +149,12 @@ struct FaceDetectorRuntimeTests {
         #expect(regions.isEmpty)
     }
 
-    @Test func tallImageIsSearchedInStrips() async throws {
-        let started = Date()
+    /// Dass lange Bilder in Streifen zerlegt werden, prüft `tallImageIsCutIntoOverlappingStrips`
+    /// ohne Uhr. Hier nur der echte Vision-Lauf: kein Fehler, kein Fund. Eine Zeitgrenze stand
+    /// hier bis 0.9.0 und schlug zweimal fehl, wenn der Rechner unter Volllast war (26 s statt < 20 s).
+    @Test func tallImageRunsWithoutError() async throws {
         let regions = try await FaceDetector.regions(in: try solid(400, 20_000))
         #expect(regions.isEmpty)
-        #expect(Date().timeIntervalSince(started) < 20)
     }
 }
 
