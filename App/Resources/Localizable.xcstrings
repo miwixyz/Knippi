@@ -31213,6 +31213,26 @@
         }
       }
     },
+    "Style New Recordings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Aufnahmen gestalten"
+          }
+        }
+      }
+    },
+    "The video editor opens with a background and zooms on your clicks — both stay editable" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Video-Editor öffnet mit Hintergrund und Zoom auf deine Klicks – beides bleibt änderbar"
+          }
+        }
+      }
+    },
     "Open Editor After Recording" : {
       "localizations" : {
         "de" : {

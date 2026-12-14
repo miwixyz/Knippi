@@ -125,4 +125,17 @@ public struct BackgroundStyle: Codable, Sendable, Equatable {
 
     /// Default background style with sensible initial values.
     public static let `default` = BackgroundStyle()
+
+    /// The look a fresh recording opens with when "Style new recordings" is on:
+    /// the Graphite gradient of the screenshot background, so videos and
+    /// screenshots match (Knippi 0.8.1).
+    public static let styled = BackgroundStyle(
+        enabled: true,
+        colorType: .gradient,
+        gradientFrom: CodableColor(red: 0x23 / 255, green: 0x29 / 255, blue: 0x3A / 255), // #23293A
+        gradientTo: CodableColor(red: 0x0D / 255, green: 0x10 / 255, blue: 0x19 / 255),   // #0D1019
+        gradientAngle: 135,
+        padding: 40,
+        cornerRadius: 24
+    )
 }

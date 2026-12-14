@@ -295,6 +295,14 @@ final class EditorCoordinator {
         project.showsCursor && project.cursorTelemetryURL != nil
     }
 
+    /// Give a fresh recording its finished look: Graphite background and zooms
+    /// from the clicks, both editable afterwards. Returns the number of zooms placed.
+    @discardableResult
+    func applyStartLook() -> Int {
+        project.backgroundStyle = .styled
+        return canAutoZoom ? autoZoom() : 0
+    }
+
     /// Replace all `.auto` zoom segments with a fresh batch from AutoZoomDetector.
     /// `.manual` segments (user-created) are preserved.
     /// Returns the number of new `.auto` segments inserted.

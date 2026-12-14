@@ -2,6 +2,15 @@
 
 Alle nennenswerten Änderungen an Knippi.
 
+## [0.8.1] — 2026-12-14
+
+### Neu
+
+- **Neue Aufnahmen öffnen fertig gestaltet.** Ist „Video-Editor nach der Aufzeichnung öffnen“ an, zeigt der Video-Editor
+  eine neue Aufnahme gleich mit dem Hintergrund „Graphit“, Abstand, runden Ecken und Schatten. Knippi zoomt dabei schon
+  auf die Stellen, an denen du geklickt hast. Beides lässt sich im Editor ändern oder entfernen. Abschalten unter
+  Einstellungen → Aufzeichnung → „Neue Aufnahmen gestalten“.
+
 ## [0.8.0] — 2026-11-28
 
 ### Neu

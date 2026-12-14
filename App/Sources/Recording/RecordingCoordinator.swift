@@ -1268,6 +1268,9 @@ final class RecordingCoordinator {
             )
 
             let coordinator = EditorCoordinator(project: project, outputFormat: outputFormat)
+            if self.settings.recordingStartLook {
+                coordinator.applyStartLook()
+            }
             // Each editor closes only its own window and files. A shared "current editor"
             // property let closing an older editor close (and delete) a newer one.
             weak var ownWindow: RecordingEditorWindow?

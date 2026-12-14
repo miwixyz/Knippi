@@ -70,6 +70,15 @@ struct RecordingSettingsView: View {
                             .controlSize(.small)
                     }
                     SettingRow(
+                        label: "Style New Recordings",
+                        sublabel: "The video editor opens with a background and zooms on your clicks — both stay editable",
+                        showDivider: true
+                    ) {
+                        Toggle("", isOn: $viewModel.recordingStartLook)
+                            .toggleStyle(.switch)
+                            .controlSize(.small)
+                    }
+                    SettingRow(
                         label: "Copy to Clipboard",
                         sublabel: "Copy the finished recording as an MP4 or GIF file",
                         showDivider: true

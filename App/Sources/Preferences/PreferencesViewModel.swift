@@ -531,6 +531,17 @@ final class PreferencesViewModel {
             }
         }
     }
+    var recordingStartLook: Bool {
+        get {
+            access(keyPath: \.recordingStartLook)
+            return settings.recordingStartLook
+        }
+        set {
+            withMutation(keyPath: \.recordingStartLook) {
+                settings.recordingStartLook = newValue
+            }
+        }
+    }
     var recordingAutoCopy: Bool {
         get {
             access(keyPath: \.recordingAutoCopy)

@@ -521,6 +521,13 @@ public final class AppSettings: @unchecked Sendable {
         set { defaults.set(newValue, forKey: "openEditorAfterRecording") }
     }
 
+    /// When `true` (default), the video editor opens a new recording with the
+    /// Graphite background and zooms from the clicks already applied.
+    public var recordingStartLook: Bool {
+        get { defaults.object(forKey: "recordingStartLook") as? Bool ?? true }
+        set { defaults.set(newValue, forKey: "recordingStartLook") }
+    }
+
     /// When `true`, the finished recording is exported to the selected MP4/GIF
     /// format and placed on the pasteboard as a file URL.
     /// Default is `false` so existing recording workflows remain unchanged.

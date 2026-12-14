@@ -46,7 +46,7 @@ Ab Werk kopiert Knippi jedes Bildschirmfoto in die Zwischenablage und sichert es
 2. In der Leiste einstellen: **Mikrofon** (wahlweise), **Systemaudio**, **Kamera** für dein Sprecherbild.
 3. Mit dem roten Knopf aufzeichnen, mit **GIF aufzeichnen** als GIF. Pausieren und Stoppen in der kleinen Steuerleiste; die Pause fehlt im fertigen Video.
 
-Nach dem Stoppen sichert Knippi das Video sofort in deinen Ablageordner und meldet „Aufzeichnung gesichert in …“. Klappt das Sichern nicht, bleibt die Vorschau mit „Sichern“ und „Kopieren“ offen. Ist unter Einstellungen → Aufzeichnung „Video-Editor nach der Aufzeichnung öffnen“ an, öffnet sich stattdessen der Video-Editor zum Kürzen und Exportieren.
+Nach dem Stoppen sichert Knippi das Video sofort in deinen Ablageordner und meldet „Aufzeichnung gesichert in …“. Klappt das Sichern nicht, bleibt die Vorschau mit „Sichern“ und „Kopieren“ offen. Ist unter Einstellungen → Aufzeichnung „Video-Editor nach der Aufzeichnung öffnen“ an, öffnet sich stattdessen der Video-Editor zum Kürzen und Exportieren. Er zeigt die Aufnahme gleich mit Hintergrund „Graphit“ und Zoom auf deine Klicks; beides kannst du im Editor ändern. Möchtest du das Video lieber ungestaltet, schalte unter Einstellungen → Aufzeichnung „Neue Aufnahmen gestalten“ aus.
 
 **Kamerabild:** Klick auf das Kamera-Symbol öffnet die Einstellungen (Kamera, Form, Größe, Spiegeln). Sie bleiben offen, bis du daneben klickst. Vor dem Start ziehst du das Kamerabild an seinen Platz. Während der Aufzeichnung weicht es der Maus aus und kehrt danach zurück. Mit gedrückter **command**-Taste bleibt es stehen und lässt sich verschieben. Ein Klick darauf schaltet auf Vollbild-Kamera.
 
