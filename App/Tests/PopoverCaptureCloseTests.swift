@@ -48,6 +48,21 @@ final class PopoverCaptureCloseTests: XCTestCase {
         XCTAssertFalse(controller.isShown)
     }
 
+    func testPopoverIsVisibleToScreenshots() throws {
+        let controller = try openPopover()
+        XCTAssertEqual(controller.panelSharingType, .readOnly)
+    }
+
+    func testPopoverIsHiddenFromCapturesDuringARecording() throws {
+        let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        self.item = item
+        let controller = MenuBarPopoverController()
+        controller.model.currentRecording = { .init(elapsed: 5, isPaused: false) }
+        controller.show(below: try XCTUnwrap(item.button))
+        spin(0.1)
+        XCTAssertEqual(controller.panelSharingType, NSWindow.SharingType.none)
+    }
+
     func testLiveCapturesStillCloseFirst() throws {
         let controller = try openPopover()
         controller.closeBeforeCapture()

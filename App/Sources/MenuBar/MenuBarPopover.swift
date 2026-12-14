@@ -720,6 +720,8 @@ final class MenuBarPopoverController {
         hosting.layoutSubtreeIfNeeded()
         let size = hosting.fittingSize
         panel.setFrame(frame(for: size, below: button), display: true)
+        // Opened to pause or stop a recording: keep it out of the video.
+        panel.sharingType = model.currentRecording() == nil ? .readOnly : .none
         panel.orderFrontRegardless()
         panel.makeKey()
         button.highlight(true)
@@ -781,6 +783,9 @@ final class MenuBarPopoverController {
         close(animated: false)
     }
 
+    /// Tests only: whether screenshots can see the panel.
+    var panelSharingType: NSWindow.SharingType? { panel?.sharingType }
+
     /// Resize after the content changed (for example a recording started while open).
     func relayout() {
         guard let panel, panel.isVisible, let hosting, let button = anchorButton else { return }
@@ -800,8 +805,9 @@ final class MenuBarPopoverController {
         panel.isReleasedWhenClosed = false
         panel.hidesOnDeactivate = false
         panel.animationBehavior = .none
-        // Never part of a screenshot or screen recording, also not of other apps' captures.
-        panel.sharingType = .none
+        // Visible to screenshots (Michael 14.12.: Pop-ups must be photographable); hidden
+        // only while a video recording runs, set in `show(below:)`.
+        panel.sharingType = .readOnly
         panel.title = "Knippi"
         panel.setAccessibilityRole(.popover)
         let hosting = NSHostingView(rootView: MenuBarPopoverView(model: model))

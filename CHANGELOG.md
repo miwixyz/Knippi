@@ -2,6 +2,15 @@
 
 Alle nennenswerten Änderungen an Knippi.
 
+## [0.9.2] — 2026-12-14
+
+### Behoben
+
+- **Das Knippi-Fenster aus der Menüleiste lässt sich jetzt wirklich fotografieren.** In 0.9.1 blieb es zwar offen,
+  war aber seit dem Glas-Umbau für jede Bildschirmaufnahme gesperrt und fehlte deshalb im Bild, auch bei anderen
+  Programmen. Gesperrt ist es nur noch, wenn du es während einer laufenden Videoaufnahme öffnest, damit es nicht
+  im Video landet.
+
 ## [0.9.1] — 2026-12-14
 
 ### Geändert
