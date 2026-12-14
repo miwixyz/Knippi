@@ -6,6 +6,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Knippi</title>
         <item>
+            <title>0.9.0</title>
+            <pubDate>Mon, 14 Dec 2026 16:00:56 +0100</pubDate>
+            <link>https://github.com/miwixyz/Knippi</link>
+            <sparkle:version>580</sparkle:version>
+            <sparkle:shortVersionString>0.9.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Pausen schneiden.</b> Im Video-Editor unter „Timeline-Effekte“ schneidet ein Knopf stille Stellen ab 1,2 Sekunden heraus. Vor und nach dem Sprechen bleibt etwas Luft, damit nichts abgehackt klingt. Stellen, an denen du klickst oder tippst, bleiben stehen, auch wenn dabei niemand spricht. Leise Musik zählt nicht als Pause. Jeder Schnitt lässt sich in der Zeitleiste verschieben oder löschen, „Widerrufen“ nimmt alle Pausenschnitte zurück. Alles läuft auf deinem Mac.</li></ul><h3>Geändert</h3><ul><li>Der Hinweis bei „Zooms vorschlagen“ heißt jetzt „Analysiert Klicks und ruhende Maus.“, damit er nicht mit den Pausen im Ton verwechselt wird.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Knippi/releases/download/v0.9.0/Knippi-0.9.0.zip" length="6192313" type="application/octet-stream" sparkle:edSignature="xnXCoYojd+UCXOggT7LkxVTkKYALxZSJ/cqcQlTeTLH6tXPGaPbsZe1shBW2ThhBsWCqlwErDGkYpiowU4EABQ=="/>
+        </item>
+        <item>
             <title>0.8.1</title>
             <pubDate>Mon, 14 Dec 2026 15:35:17 +0100</pubDate>
             <link>https://github.com/miwixyz/Knippi</link>
@@ -27,20 +38,9 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
             <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Begrüßungsfenster beim ersten Start.</b> Einmal, nur bei neuen Installationen: das Kürzel für ein Bildschirmfoto, das Knippi-Symbol in der Menüleiste, wo Bildschirmfotos landen und ob die Freigabe „Bildschirm- und Systemaudioaufnahme“ schon erteilt ist. Wer von einer älteren Knippi aktualisiert, sieht es nicht.</li></ul><h3>Geändert</h3><ul><li><b>„Automatisch sichern“ ist ab Werk an.</b> Neue Installationen sichern jedes Bildschirmfoto als Datei im Ablageordner, damit der Verlauf etwas zeigen kann. Bestehende Installationen behalten ihre bisherige Einstellung.</li></ul>]]></description>
             <enclosure url="https://github.com/miwixyz/Knippi/releases/download/v0.8.0/Knippi-0.8.0.zip" length="6171082" type="application/octet-stream" sparkle:edSignature="ApaieO5gTYNHHaklewQm6E7na/jVeJFMex78R0X435dClTHBaVz9orObN7J86yPGi+I/NaGJ7QPHhaBQcO+ICg=="/>
         </item>
-        <item>
-            <title>0.7.1</title>
-            <pubDate>Sat, 28 Nov 2026 11:39:31 +0100</pubDate>
-            <link>https://github.com/miwixyz/Knippi</link>
-            <sparkle:version>573</sparkle:version>
-            <sparkle:shortVersionString>0.7.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<meta charset="utf-8"><h3>Behoben</h3><ul><li><b>GIF-Aufnahmen fehlten im Finder und im Verlauf.</b> Lag der Speicherort in iCloud Drive, wurde jedes GIF als versteckte Datei gesichert: Im Finder war es nur bei eingeblendeten versteckten Dateien zu sehen, im Verlauf gar nicht. Neue GIFs sind wieder sichtbar. Schon gesicherte GIFs holt im Terminal <code>chflags nohidden ~/Library/Mobile\ Documents/com~apple~CloudDocs/Screenshots/Knippi\ Recording*.gif</code> zurück (Pfad an den eigenen Speicherort anpassen).</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Knippi/releases/download/v0.7.1/Knippi-0.7.1.zip" length="6162207" type="application/octet-stream" sparkle:edSignature="hJLULmr84EsbidkOMwTVGzmFAIsQ8xrbWrLs2Nm1IwgoIeMmgnkFfLZHz2nrBbG9+pe/2jDmQsxF8jwfmARTDg=="/>
-        </item>
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: u8fVrDmNJv5ayVOBocuw6KGAebcM3Pl4bG5f+PjGaXq0xwWyO3O2IRYEvDAkZA9gnYB9dg0fQFFAkX0dvIKZCw==
-length: 4436
+edSignature: e7qUVdN8Wpr60WH2NDfsHqsfXUzl3Yx9QmJlBuQIhottVmGB9nmrDYsljTgQi9EQvztuZsHmWsE/nmRffjyrCQ==
+length: 4634
 -->
