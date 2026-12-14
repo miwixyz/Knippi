@@ -2,6 +2,14 @@
 
 Alle nennenswerten Änderungen an Knippi.
 
+## [0.9.3] — 2026-12-14
+
+### Behoben
+
+- **Vorschaubilder im Knippi-Fenster bleiben in ihrer Kachel.** Breite Bildschirmfotos ragten unter „Zuletzt
+  aufgenommen“ über ihre Kachel hinaus, überdeckten die Nachbarn und standen teils links aus dem Fenster heraus.
+  Jetzt sind alle Kacheln gleich groß, das Bild wird auf die Kachel zugeschnitten.
+
 ## [0.9.2] — 2026-12-14
 
 ### Behoben

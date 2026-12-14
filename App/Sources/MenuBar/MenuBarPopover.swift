@@ -534,14 +534,18 @@ private struct RecentTile: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            ZStack {
-                Self.shape.fill(FamilyTheme.canvasBackdrop)
-                if let image {
-                    Image(nsImage: image).resizable().scaledToFill().accessibilityHidden(true)
+            // The thumbnail sits in an overlay, so a wide screenshot cannot widen the tile:
+            // it fills the fixed tile and is cut to it (Michael 14.12.: wide images overlapped
+            // their neighbours and stuck out of the popover).
+            Self.shape.fill(FamilyTheme.canvasBackdrop)
+                .frame(maxWidth: .infinity)
+                .frame(height: 74)
+                .overlay {
+                    if let image {
+                        Image(nsImage: image).resizable().scaledToFill().accessibilityHidden(true)
+                    }
                 }
-            }
-            .frame(height: 74)
-            .clipShape(Self.shape)
+                .clipShape(Self.shape)
             .overlay(Self.shape.strokeBorder(FamilyTheme.cardStroke, lineWidth: 0.8))
             .scaleEffect(hovering && !reduceMotion ? 1.04 : 1)
             .offset(y: hovering && !reduceMotion ? -2 : 0)
