@@ -6,6 +6,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Knippi</title>
         <item>
+            <title>0.10.1</title>
+            <pubDate>Wed, 16 Dec 2026 17:15:55 +0100</pubDate>
+            <link>https://github.com/miwixyz/Knippi</link>
+            <sparkle:version>594</sparkle:version>
+            <sparkle:shortVersionString>0.10.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<meta charset="utf-8"><h3>Geändert</h3><ul><li><b>Freigabe-Name ab macOS 27.3.</b> Einstellungen → Berechtigungen, der Hinweis beim automatischen Scrollen und die Hilfe nennen die Liste „Umgehen von Schutzfunktionen für System und Apps“ (bis 27.2 „Gerätesteuerung und Datenzugriff“).</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Knippi/releases/download/v0.10.1/Knippi-0.10.1.zip" length="6223006" type="application/octet-stream" sparkle:edSignature="f2KbSfAt+7J4K7svtRKktZn3a3C9U7puCvbqeUv9vsgo4rwTRjVXTRnCqQAk0wMRfyO7jugpt1eNqR6h6M6aCQ=="/>
+        </item>
+        <item>
             <title>0.10.0</title>
             <pubDate>Mon, 14 Dec 2026 18:06:24 +0100</pubDate>
             <link>https://github.com/miwixyz/Knippi</link>
@@ -27,20 +38,9 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
             <description><![CDATA[<meta charset="utf-8"><h3>Geändert</h3><ul><li><b>Mikrofon in der Aufnahmeleiste deutlicher.</b> Der Knopf zeigt jetzt „Ein“ oder „Aus“, ein Klick schaltet das Mikrofon mit dem Standardmikrofon des Mac ein oder aus. Ein anderes Mikrofon wählst du über den Pfeil daneben. Vorher öffnete der Knopf nur eine Liste, und ein ausgeschaltetes Mikrofon war leicht zu übersehen. Ab Werk bleibt das Mikrofon aus, damit niemand ungewollt mit Ton aufnimmt.</li></ul>]]></description>
             <enclosure url="https://github.com/miwixyz/Knippi/releases/download/v0.9.4/Knippi-0.9.4.zip" length="6195473" type="application/octet-stream" sparkle:edSignature="doTlxIp/g75jBtNnCzcvKkNXSDuzjYoKLn4NH/Y4CMEJphlUTtgCGdM9yySqm8rCOUuj3D6Gw0XZWGlGxeZaCg=="/>
         </item>
-        <item>
-            <title>0.9.3</title>
-            <pubDate>Mon, 14 Dec 2026 17:10:52 +0100</pubDate>
-            <link>https://github.com/miwixyz/Knippi</link>
-            <sparkle:version>587</sparkle:version>
-            <sparkle:shortVersionString>0.9.3</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<meta charset="utf-8"><h3>Behoben</h3><ul><li><b>Vorschaubilder im Knippi-Fenster bleiben in ihrer Kachel.</b> Breite Bildschirmfotos ragten unter „Zuletzt aufgenommen“ über ihre Kachel hinaus, überdeckten die Nachbarn und standen teils links aus dem Fenster heraus. Jetzt sind alle Kacheln gleich groß, das Bild wird auf die Kachel zugeschnitten.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Knippi/releases/download/v0.9.3/Knippi-0.9.3.zip" length="6193536" type="application/octet-stream" sparkle:edSignature="X/CTPa8S+iUtLJCWJBVXcMXI61scDPvdzFyLqfMUiOgPB2t5ejqA3YgYtjJUaw7uJ6McQGg8AK0HJuSVtYBUCQ=="/>
-        </item>
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: 2+OPCVOZAtT6s9TXc03gPK73EdOoSsYjjuAvCkJU+KeL+IqAZE7zUUbc1iy7JQmmdgDXIKSem1auPWqU4gtFAw==
-length: 4114
+edSignature: R7T+mQxm386woayXkrv+UmcSMp4mNyCyHCa3Dz7G5bUTD3q5CcCdQJ6sGI9DX7LqIe9PLzWyOYnC3xQXFnbDCQ==
+length: 4060
 -->
