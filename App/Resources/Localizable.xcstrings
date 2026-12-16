@@ -3464,6 +3464,17 @@
         }
       }
     },
+    "System & App Protection Override" : {
+      "comment" : "Name of the Accessibility permission list from macOS 27.3.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umgehen von Schutzfunktionen für System und Apps"
+          }
+        }
+      }
+    },
     "Accessibility" : {
       "localizations" : {
         "de" : {
@@ -41366,6 +41377,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Automatisch"
+          }
+        }
+      }
+    },
+    "Auto scroll needs System & App Protection Override in System Settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoscroll braucht in den Systemeinstellungen die Freigabe „Umgehen von Schutzfunktionen für System und Apps“"
           }
         }
       }

@@ -68,7 +68,7 @@ Feste Kopf- und Fußleisten der Seite erscheinen im Bild nur einmal.
 
 **Rahmen wird orange („Zu schnell – etwas zurückscrollen“):** Du hast schneller gescrollt, als Knippi Bilder machen kann, und der Anschluss fehlt. Scroll ein Stück zurück, bis der Rahmen wieder blau ist, dann weiter. Knippi setzt nie an einer unsicheren Stelle an.
 
-**„Automatisch“** braucht die Freigabe **Gerätesteuerung und Datenzugriff** unter Systemeinstellungen → Datenschutz & Sicherheit. Beim ersten Mal fragt macOS danach.
+**„Automatisch“** braucht die Freigabe **Umgehen von Schutzfunktionen für System und Apps** (bis macOS 27.2 „Gerätesteuerung und Datenzugriff“) unter Systemeinstellungen → Datenschutz & Sicherheit. Beim ersten Mal fragt macOS danach.
 
 **Höchstlänge:** Bei 30 000 Pixeln endet die Aufnahme mit dem Hinweis „Maximale Länge erreicht“. Für noch längere Seiten in zwei Teilen aufnehmen.
 

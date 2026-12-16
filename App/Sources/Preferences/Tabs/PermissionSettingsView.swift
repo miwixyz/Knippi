@@ -30,7 +30,8 @@ struct PermissionSettingsView: View {
                     if FeatureFlags.screenRecording || FeatureFlags.scrollingCapture {
                         permissionRow(
                             kind: .accessibility,
-                            title: "Accessibility",
+                            title: ScrollCaptureAutoScroller.usesSplitPermissionName
+                                ? "System & App Protection Override" : "Accessibility",
                             subtitle: "Required for auto scroll and to cancel recording with Esc",
                             isGranted: viewModel.accessibilityGranted,
                             showDivider: true

@@ -6,8 +6,15 @@ import CoreGraphics
 /// Scrolls the page under a scrolling capture by itself (auto mode).
 ///
 /// Sends scroll-wheel events to the middle of the selection, which needs the
-/// Accessibility permission ("Gerätesteuerung und Datenzugriff" on macOS 27).
+/// Accessibility permission ("Gerätesteuerung und Datenzugriff" on macOS 27.0–27.2,
+/// "Umgehen von Schutzfunktionen für System und Apps" from 27.3).
 enum ScrollCaptureAutoScroller {
+    /// macOS 27.3 split the permission list and renamed it (measured 2026-12-16, build 26C62).
+    static var usesSplitPermissionName: Bool {
+        let split = OperatingSystemVersion(majorVersion: 27, minorVersion: 3, patchVersion: 0)
+        return ProcessInfo.processInfo.isOperatingSystemAtLeast(split)
+    }
+
     /// Share of the selection height scrolled per step; the rest overlaps,
     /// which the stitcher needs to line frames up.
     static let stepShare = 0.4

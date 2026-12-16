@@ -1552,7 +1552,9 @@ final class CaptureCoordinator {
         if autoScroll, !ScrollCaptureAutoScroller.isPermitted {
             ScrollCaptureAutoScroller.requestPermission()
             showToast(
-                String(localized: "Auto scroll needs Accessibility permission in System Settings"),
+                ScrollCaptureAutoScroller.usesSplitPermissionName
+                    ? String(localized: "Auto scroll needs System & App Protection Override in System Settings")
+                    : String(localized: "Auto scroll needs Accessibility permission in System Settings"),
                 icon: "hand.raised",
                 iconColor: .systemYellow
             )
