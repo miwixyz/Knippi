@@ -6,6 +6,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Knippi</title>
         <item>
+            <title>0.11.0</title>
+            <pubDate>Thu, 17 Dec 2026 00:19:49 +0100</pubDate>
+            <link>https://github.com/miwixyz/Knippi</link>
+            <sparkle:version>596</sparkle:version>
+            <sparkle:shortVersionString>0.11.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>QR-Codes vom Bildschirm lesen.</b> Die Texterkennung (option + shift + 4) erkennt jetzt auch QR-Codes und Strichcodes und kopiert deren Inhalt statt des Texts daneben, etwa den Link eines QR-Codes auf einer Folie. Knippi öffnet nichts; ist der Inhalt ein Link, erinnert die Meldung daran, ihn vor dem Öffnen zu prüfen. Die Erkennung läuft auf dem Mac.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Knippi/releases/download/v0.11.0/Knippi-0.11.0.zip" length="6231383" type="application/octet-stream" sparkle:edSignature="He/8aeiMHLVjB/t/cbVSPpJeRcApZLXif7RQwYMRB0YM+kAeKh12wmHhtgMEr0LgkcgUx4tW5V4mDC4RqGw0Cg=="/>
+        </item>
+        <item>
             <title>0.10.1</title>
             <pubDate>Wed, 16 Dec 2026 17:15:55 +0100</pubDate>
             <link>https://github.com/miwixyz/Knippi</link>
@@ -27,20 +38,9 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
             <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Fenster- und Browserrahmen.</b> Unter „Hintergrund“ setzt „Rahmen“ eine Fensterleiste mit Titel oder eine Browserleiste mit Adresse über Bildschirmfotos und Videos, hell oder dunkel. Die Leiste zeichnet Knippi selbst, ohne fremde Grafiken; sie wächst mit dem Bild mit. Im Video bleibt der Zoom innerhalb des Bildes unter der Leiste. Knippi merkt sich die Wahl, neue Videoaufnahmen bekommen den zuletzt gewählten Rahmen.</li></ul>]]></description>
             <enclosure url="https://github.com/miwixyz/Knippi/releases/download/v0.10.0/Knippi-0.10.0.zip" length="6223162" type="application/octet-stream" sparkle:edSignature="JyAqTuzJuuDLN3exgeLCFwlanKAvHtpGQubYOYZ4Oiv4PK26E3of+TI5RlMtAeUtEpjVpGwPoME92DrEjmUvDg=="/>
         </item>
-        <item>
-            <title>0.9.4</title>
-            <pubDate>Mon, 14 Dec 2026 17:37:23 +0100</pubDate>
-            <link>https://github.com/miwixyz/Knippi</link>
-            <sparkle:version>589</sparkle:version>
-            <sparkle:shortVersionString>0.9.4</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<meta charset="utf-8"><h3>Geändert</h3><ul><li><b>Mikrofon in der Aufnahmeleiste deutlicher.</b> Der Knopf zeigt jetzt „Ein“ oder „Aus“, ein Klick schaltet das Mikrofon mit dem Standardmikrofon des Mac ein oder aus. Ein anderes Mikrofon wählst du über den Pfeil daneben. Vorher öffnete der Knopf nur eine Liste, und ein ausgeschaltetes Mikrofon war leicht zu übersehen. Ab Werk bleibt das Mikrofon aus, damit niemand ungewollt mit Ton aufnimmt.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Knippi/releases/download/v0.9.4/Knippi-0.9.4.zip" length="6195473" type="application/octet-stream" sparkle:edSignature="doTlxIp/g75jBtNnCzcvKkNXSDuzjYoKLn4NH/Y4CMEJphlUTtgCGdM9yySqm8rCOUuj3D6Gw0XZWGlGxeZaCg=="/>
-        </item>
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: R7T+mQxm386woayXkrv+UmcSMp4mNyCyHCa3Dz7G5bUTD3q5CcCdQJ6sGI9DX7LqIe9PLzWyOYnC3xQXFnbDCQ==
-length: 4060
+edSignature: RImTVIRu0697FS9P2vTcEbBshV1iZ4+mpwuCiJL6d5QP6/RFHSffRxo6mftjJk4eUySXtTGQSrXNnb9nmmQhDA==
+length: 4007
 -->
