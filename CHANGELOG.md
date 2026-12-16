@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an Knippi.
 
+## [0.11.0] — 2026-12-17
+
+### Neu
+- **QR-Codes vom Bildschirm lesen.** Die Texterkennung (option + shift + 4) erkennt jetzt auch QR-Codes und Strichcodes und kopiert deren Inhalt statt des Texts daneben, etwa den Link eines QR-Codes auf einer Folie. Knippi öffnet nichts; ist der Inhalt ein Link, erinnert die Meldung daran, ihn vor dem Öffnen zu prüfen. Die Erkennung läuft auf dem Mac.
+
 ## [0.10.1] — 2026-12-16
 
 ### Geändert

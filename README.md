@@ -18,7 +18,7 @@ Knippi ist eine schnelle, schlanke Screenshot-App für die Menüleiste des Mac. 
 - **Vertrauliches finden:** Knippi schlägt E-Mail-Adressen, Telefonnummern, IBAN, Kartennummern und Zugangsschlüssel vor und verpixelt sie so grob (zeilenhohe Klötzchen mit zufälliger Helligkeit), dass sich der Text praktisch nicht zurückrechnen lässt. Auf Wunsch (ab Werk an) schlägt es auch Gesichter vor: als Hilfe, nicht als Schutz, kleine oder verdeckte Gesichter können fehlen. Der Schwärzungsmodus „Entfernen“ baut eine Stelle aus ihrer Umgebung nach.
 - **Farbe aufnehmen:** Color Picker mit Lupe, mehreren Farbformaten und „Letzte Farben“.
 - **Hintergründe:** Verläufe, eigene Bilder und Formate wie 16:9, 1:1 und 4:5. Fenster bleiben auf Wunsch transparent mit Schatten. Rahmen mit Fenster- oder Browserleiste, hell oder dunkel, für Bildschirmfotos und Videos.
-- **Texterkennung:** Text aus jedem Bildschirmbereich kopieren, auch aus Bildern und Videos.
+- **Texterkennung:** Text aus jedem Bildschirmbereich kopieren, auch aus Bildern und Videos. Liegt ein QR-Code oder Strichcode im Bereich, kopiert Knippi dessen Inhalt.
 - **Verlauf mit Suche:** Die letzten 25, 50 oder 100 Aufnahmen aus dem Sicherungsordner als Raster, durchsuchbar nach dem Text im Bild, per option + shift + H oder Stream-Deck-Taste geöffnet. Klick kopiert (Shift- oder command-Klick wählt mehrere), Doppelklick öffnet, Leertaste zeigt die Schnellansicht, Ziehen schickt eine Kopie in eine andere App, Entf legt in den Papierkorb (command + Z holt es zurück). Ab Werk aus. Den gelesenen Text speichert Knippi als Suchindex auf deinem Mac; du kannst ihn jederzeit löschen.
 - **Teilen:** Teilen-Menü von macOS, optional Cloud-Freigabe in den eigenen Speicher. Hochgeladenes lässt sich in Knippi wieder löschen.
 

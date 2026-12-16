@@ -102,6 +102,8 @@ option + shift + 9 zeigt eine Lupe unter dem Zeiger. Die Pfeiltasten verschieben
 
 option + shift + 4 und einen Bereich aufziehen: Knippi erkennt den Text darin und kopiert ihn. Das funktioniert auch bei Text, den man sonst nicht markieren kann, etwa in Bildern oder Videos. Die Erkennung läuft auf deinem Mac.
 
+Liegt im Bereich ein QR-Code oder Strichcode, kopiert Knippi stattdessen dessen Inhalt, etwa den Link hinter einem QR-Code auf einer Folie oder Webseite. Knippi öffnet dabei nichts: Ist der Inhalt ein Link, erinnert die Meldung daran, ihn vor dem Öffnen zu prüfen. Mehrere Codes landen untereinander in der Zwischenablage.
+
 ## Teilen und Anheften
 
 Im Schnellzugriff öffnet „Teilen“ das Teilen-Menü von macOS: AirDrop, Nachrichten, Mail und mehr. command + P heftet das Bildschirmfoto als schwebendes Fenster an den Bildschirm.

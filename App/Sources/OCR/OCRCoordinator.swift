@@ -83,6 +83,10 @@ final class OCRCoordinator {
                 )
 
 
+                // QR codes and barcodes win over the text around them (idea from Vorssaint 3.4.5):
+                // copy the payload only, never open it.
+                if await copyCodes(in: result.image, screen: screen) { return }
+
                 let regions = try await OCRProcessFallback.recognize(
                     image: result.image,
                     detectURLs: false
@@ -108,6 +112,31 @@ final class OCRCoordinator {
                 showToast(String(localized: "OCR: \(error.localizedDescription)"), icon: "xmark.circle.fill", iconColor: .systemRed, screen: screen)
             }
         }
+    }
+
+    /// Copies the payloads of QR codes or barcodes in the image. Returns false when there are none,
+    /// or when reading fails (logged; text recognition then runs as before).
+    /// Vision runs off the main thread: its first call loads the model (1.7 s measured in tests).
+    private func copyCodes(in image: CGImage, screen: NSScreen) async -> Bool {
+        let codes: [String]
+        do {
+            codes = try await Task.detached(priority: .userInitiated) { try CodeReader.read(image: image) }.value
+        } catch {
+            logger.error("Code reading failed: \(error.localizedDescription, privacy: .public)")
+            return false
+        }
+        guard !codes.isEmpty else { return false }
+        let pasteboard = NSPasteboard.general
+        pasteboard.clearContents()
+        pasteboard.setString(codes.joined(separator: "\n"), forType: .string)
+        logger.info("Copied \(codes.count, privacy: .public) code(s)")
+        let message = codes.count == 1 ? String(localized: "QR code copied") : String(localized: "Copied \(codes.count) codes")
+        if codes.contains(where: CodeReader.isLink) {
+            showToast(message + " – " + String(localized: "check the link before opening it"), screen: screen)
+        } else {
+            showToast(message, screen: screen)
+        }
+        return true
     }
 
     // MARK: - Visual OCR

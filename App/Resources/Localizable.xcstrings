@@ -53511,6 +53511,36 @@
         }
       }
     },
+    "QR code copied" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR-Code kopiert"
+          }
+        }
+      }
+    },
+    "Copied %lld codes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Codes kopiert"
+          }
+        }
+      }
+    },
+    "check the link before opening it" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link vor dem Öffnen prüfen"
+          }
+        }
+      }
+    },
     "No text detected" : {
       "localizations" : {
         "de" : {
