@@ -2,7 +2,7 @@
 
 Alle nennenswerten Änderungen an Knippi.
 
-## [Unreleased]
+## [0.10.1] — 2026-12-16
 
 ### Geändert
 - **Freigabe-Name ab macOS 27.3.** Einstellungen → Berechtigungen, der Hinweis beim automatischen Scrollen und die Hilfe nennen die Liste „Umgehen von Schutzfunktionen für System und Apps“ (bis 27.2 „Gerätesteuerung und Datenzugriff“).
